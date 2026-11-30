@@ -38,11 +38,11 @@ const faqs = [
   },
   {
     q: 'How many items are on this page right now?',
-    a: `There are ${total} verified items in the data list: ${verifiedPrices} with a verified price and ${breakfastCount} breakfast items with verified calories but no verified price yet.`,
+    a: `There are ${total} verified items in the data list: ${verifiedPrices} with a verified price. The ${total - verifiedPrices} without a price are the 10 national drinks, which are only sold inside Coca-Cola Freestyle at this restaurant, so no standalone price is shown for them.`,
   },
   {
-    q: 'Why do breakfast items have no price?',
-    a: 'The one Columbus restaurant used for prices on this page was checked after 6 PM on 22 Nov 2026, after breakfast had ended at 10:30 AM, and its online menu had no Breakfast category at that time. Breakfast prices therefore honestly say “Not verified yet” rather than being guessed.',
+    q: 'Why do some drinks have no price?',
+    a: 'The 10 national drinks (Coca-Cola, Coca-Cola Zero Sugar, Diet Coke, Sprite, Dr Pepper, Diet Dr Pepper, Barq\'s Root Beer, Fanta Orange, Minute Maid Light Lemonade and Hi-C Flashin\' Fruit Punch) are only sold inside Coca-Cola Freestyle at this Columbus restaurant, so no standalone price is shown for them. Breakfast prices were verified on 30 Nov 2026, when the restaurant was checked during breakfast hours.',
   },
   {
     q: "Do Wendy's prices vary between restaurants?",
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: 'Does Wendy\'s sell iced tea or a Frosty-ccino?',
-    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item and every check was in the evening, so it needs a morning re-check.',
+    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item, so it was re-checked during breakfast hours on 30 Nov 2026 and still was not found.',
   },
   {
     q: 'What time does this Wendy\'s open and close?',
@@ -114,7 +114,7 @@ const faqs = [
   },
   {
     q: 'How much are Seasoned Potatoes?',
-    a: `They were not listed at this Columbus restaurant, so their price here says “Not verified yet”. Nationally, only the Small is shown, at ${seasonedPotatoes.calories} Cal. The national category page shows a range of 280–510 Cal, but no larger size was shown on its item page.`,
+    a: `Seasoned Potatoes — Small is $1.69 (280 Cal), verified 30 Nov 2026 at this Columbus restaurant during breakfast hours. A Medium is also listed there at $2.59 (510 Cal).`,
   },
 ];
   return faqs;

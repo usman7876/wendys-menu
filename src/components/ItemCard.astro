@@ -10,6 +10,16 @@ const price = formatPriceRange(item);
 const calLabel = caloriesLabel(item);
 const photo = itemPhoto(item.name);
 const cell = (v, unit) => (v !== null && v !== undefined ? `${v} ${unit}` : 'Not verified yet');
+// Dates in the data are ISO (2026-11-22 etc.); render them as "22 Nov 2026".
+// Items without their own check date fall back to the original 22 Nov 2026 check.
+const fmtDate = (iso) => {
+  if (!iso) return '22 Nov 2026';
+  const [y, m, d] = iso.split('-');
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
+};
+const priceDate = fmtDate(item.price_checked);
+const allergenDate = item.allergens_checked ? fmtDate(item.allergens_checked) : '27 Nov 2026';
 // Only nutrients Wendy's actually listed are shown as rows; if none were
 // listed for this item, one short line says so instead of four repeats.
 const nutrients = [
@@ -29,10 +39,10 @@ const nutrients = [
     <p class="card-name">{item.name}</p>
     <p class="card-price">{price !== null ? price : <span class="not-verified">Not verified yet</span>}</p>
     <p class="card-cal">{calLabel !== null ? calLabel : 'Calories: Not verified yet'}</p>
-    {item.allergens && <p class="card-cal">Allergens: {item.allergens.join(', ')} (checked 27 Nov 2026)</p>}
+    {item.allergens && <p class="card-cal">Allergens: {item.allergens.join(', ')} (checked {allergenDate})</p>}
     {item.note && <p class="card-note">{item.note}</p>}
     {item.price !== null && (
-      <p class="card-source">799 S. High St, Columbus, OH · {item.price_checked === '2026-11-27' ? '27 Nov 2026' : '22 Nov 2026'}</p>
+      <p class="card-source">799 S. High St, Columbus, OH · {priceDate}</p>
     )}
     <details class="card-nutrition">
       <summary>Nutrition and compare</summary>

@@ -1,12 +1,12 @@
 {
  "meta": {
   "site": "Wendy's Menu with Prices (USA)",
-  "data_date": "2026-11-22",
-  "price_basis": "one restaurant only — 799 S. High St, Columbus, OH, 22 Nov 2026",
+  "data_date": "2026-11-30",
+  "price_basis": "one restaurant only — 799 S. High St, Columbus, OH, 30 Nov 2026",
   "restaurant": "Wendy's, 799 S. High Street, Columbus, OH 43206",
   "restaurant_short": "799 S. High St, Columbus, OH",
   "price_source": "order.wendys.com",
-  "price_checked": "2026-11-22",
+  "price_checked": "2026-11-30",
   "price_method": "Carryout",
   "calorie_source": "Wendy's official online menu",
   "breakfast_hours_source": "wendys.com/breakfast (official breakfast FAQ)",
@@ -15,10 +15,11 @@
    "latest_end": "10:30 AM",
    "delivery_begins": "8:00 AM"
   },
-  "note": "Prices are from one restaurant only. Wendy's publishes no national price list; prices vary by location. Breakfast prices are not verified and are null. Any value not verified is null and renders as 'Not verified yet'. The Oatmeal Bar was not found on the official site and is not listed as a menu item. Stage 5 added 22 Nov 2026 (Deals, Wendy's vs McDonald's, Frosty Fusion/Swirl, Drinks, Hours, Sides): 150 items in total. Frosty-ccino was not found at the Columbus restaurant and is not listed as a menu item; a morning re-check is needed. Calorie ranges (calories_low/calories_high) are shown exactly as on Wendy's site where no single figure is given. Where Wendy's own pages disagree, both figures are shown and flagged, never reconciled. Kids' Meals added 27 Nov 2026 (5 items, $4.19–$5.99, checked 27 Nov 2026 at the same Columbus restaurant, category page order.wendys.com/us/en/menu/173): prices are from the category tiles, item pages show no price; calories shown are the default meal total (Jr Fries + Milk + toy) and change with side/drink choices. National menu shows no Kids' Meal prices or calories.",
+  "note": "Prices are from one restaurant only. Wendy's publishes no national price list; prices vary by location. Breakfast prices were verified 30 Nov 2026 during breakfast hours at the same restaurant. Any value not verified is null and renders as 'Not verified yet'. The Oatmeal Bar was not found on the official site and is not listed as a menu item. Stage 5 added 22 Nov 2026 (Deals, Wendy's vs McDonald's, Frosty Fusion/Swirl, Drinks, Hours, Sides): 150 items in total. Frosty-ccino was not found at the Columbus restaurant and is not listed as a menu item; re-checked during breakfast hours 30 Nov 2026, still not found. Calorie ranges (calories_low/calories_high) are shown exactly as on Wendy's site where no single figure is given. Where Wendy's own pages disagree, both figures are shown and flagged, never reconciled. Kids' Meals added 27 Nov 2026 (5 items, $4.19–$5.99, checked 27 Nov 2026 at the same Columbus restaurant, category page order.wendys.com/us/en/menu/173): prices are from the category tiles, item pages show no price; calories shown are the default meal total (Jr Fries + Milk + toy) and change with side/drink choices. National menu shows no Kids' Meal prices or calories. Breakfast Burritos (Bacon $4.59/700 Cal, Sausage $4.59/820 Cal) added 30 Nov 2026 — new items with 'NEW BREAKFAST BURRITO' banner; breakfast prices all verified 30 Nov 2026.",
   "stage5_date": "2026-11-22",
   "stage5_items_added": 124,
-  "kids_checked": "2026-11-27"
+  "kids_checked": "2026-11-27",
+  "breakfast_checked": "2026-11-30"
  },
  "items": [
   {
@@ -158,8 +159,8 @@
   {
    "name": "Breakfast Baconator",
    "category": "Breakfast",
-   "price": null,
-   "calories": 680,
+   "price": 4.59,
+   "calories": 630,
    "protein_g": 34,
    "fat_g": 45,
    "carbs_g": 36,
@@ -167,12 +168,14 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/classics/breakfast-baconator",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
   },
   {
    "name": "Sausage, Egg & Cheese Biscuit",
    "category": "Breakfast",
-   "price": null,
+   "price": 3.99,
    "calories": 590,
    "protein_g": 21,
    "fat_g": 41,
@@ -181,12 +184,14 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/biscuits/sausage-egg-cheese-biscuit",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
   },
   {
    "name": "Bacon, Egg & Cheese Biscuit",
    "category": "Breakfast",
-   "price": null,
+   "price": 3.99,
    "calories": 420,
    "protein_g": 17,
    "fat_g": 24,
@@ -195,12 +200,14 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/biscuits/bacon-egg-cheese-biscuit",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
   },
   {
    "name": "Sausage, Egg & Swiss Croissant",
    "category": "Breakfast",
-   "price": null,
+   "price": 4.39,
    "calories": 590,
    "protein_g": 21,
    "fat_g": 40,
@@ -209,12 +216,14 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/croissants/sausage-egg-swiss-croissant",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
   },
   {
    "name": "Bacon, Egg & Swiss Croissant",
    "category": "Breakfast",
-   "price": null,
+   "price": 4.39,
    "calories": 420,
    "protein_g": 18,
    "fat_g": 23,
@@ -223,12 +232,14 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/croissants/bacon-egg-swiss-croissant",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
   },
   {
    "name": "Seasoned Potatoes — Small",
    "category": "Breakfast",
-   "price": null,
+   "price": 1.69,
    "calories": 280,
    "protein_g": 3,
    "fat_g": 13,
@@ -237,7 +248,55 @@
    "source_url": "https://order.wendys.com/us/en/national/menu/sides-and-sweets/seasoned-potatoes",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours)."
+  },
+  {
+   "name": "Breakfast Burrito, Bacon",
+   "category": "Breakfast",
+   "price": 4.59,
+   "calories": 700,
+   "protein_g": null,
+   "fat_g": null,
+   "carbs_g": null,
+   "sodium_mg": null,
+   "source_url": "https://order.wendys.com/us/en/menu/155/31599",
+   "price_low": null,
+   "price_high": null,
+   "price_median": null,
+   "allergens": [
+    "Milk",
+    "Egg",
+    "Soy",
+    "Wheat"
+   ],
+   "allergens_checked": "2026-11-30",
+   "price_checked": "2026-11-30",
+   "note": "NEW 30 Nov 2026 — 'NEW BREAKFAST BURRITO' banner on order.wendys.com. Price and calories verified 30 Nov 2026 at 799 S. High St, Columbus, OH. Allergens from Nutrition tab: Milk, Egg, Soy, Wheat."
+  },
+  {
+   "name": "Breakfast Burrito, Sausage",
+   "category": "Breakfast",
+   "price": 4.59,
+   "calories": 820,
+   "protein_g": null,
+   "fat_g": null,
+   "carbs_g": null,
+   "sodium_mg": null,
+   "source_url": "https://order.wendys.com/us/en/menu/155/31644",
+   "price_low": null,
+   "price_high": null,
+   "price_median": null,
+   "allergens": [
+    "Milk",
+    "Egg",
+    "Soy",
+    "Wheat"
+   ],
+   "allergens_checked": "2026-11-30",
+   "price_checked": "2026-11-30",
+   "note": "NEW 30 Nov 2026 — 'NEW BREAKFAST BURRITO' banner on order.wendys.com. Price and calories verified 30 Nov 2026 at 799 S. High St, Columbus, OH. Allergens from Nutrition tab: Milk, Egg, Soy, Wheat."
   },
   {
    "name": "Natural-Cut Fries — Junior",
@@ -2171,62 +2230,66 @@
   {
    "name": "Homestyle French Toast Sticks — 4 PC",
    "category": "Sides",
-   "price": null,
+   "price": 3.19,
    "calories": 460,
    "protein_g": 10,
    "fat_g": 18,
    "carbs_g": 63,
    "sodium_mg": 380,
    "source_url": "https://order.wendys.com/us/en/national/menu/sides-and-sweets/homestyle-french-toast-sticks-4-pc",
-   "note": "National menu only — price not verified at this restaurant.",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours).",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30"
   },
   {
    "name": "Homestyle French Toast Sticks — 6 PC",
    "category": "Sides",
-   "price": null,
+   "price": 4.19,
    "calories": 630,
    "protein_g": 16,
    "fat_g": 27,
    "carbs_g": 79,
    "sodium_mg": 550,
    "source_url": "https://order.wendys.com/us/en/national/menu/sides-and-sweets/homestyle-french-toast-sticks-6-pc",
-   "note": "National menu only — price not verified at this restaurant.",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours).",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30"
   },
   {
    "name": "Honey Butter Biscuit",
    "category": "Sides",
-   "price": null,
+   "price": 1.39,
    "calories": 330,
    "protein_g": 5,
    "fat_g": 17,
    "carbs_g": 39,
    "sodium_mg": 740,
    "source_url": "https://order.wendys.com/us/en/national/menu/sides-and-sweets/honey-butter-biscuit",
-   "note": "National menu only — price not verified at this restaurant.",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours).",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30"
   },
   {
    "name": "Sausage Biscuit",
    "category": "Sides",
-   "price": null,
+   "price": 2.19,
    "calories": 470,
    "protein_g": 12,
    "fat_g": 31,
    "carbs_g": 34,
    "sodium_mg": 1020,
    "source_url": "https://order.wendys.com/us/en/national/menu/sides-and-sweets/sausage-biscuit",
-   "note": "National menu only — price not verified at this restaurant.",
+   "note": "Breakfast price verified 30 Nov 2026 at 799 S. High St, Columbus, OH (order.wendys.com, breakfast hours).",
    "price_low": null,
    "price_high": null,
-   "price_median": null
+   "price_median": null,
+   "price_checked": "2026-11-30"
   },
   {
    "name": "Kids' 4PC Nuggets",

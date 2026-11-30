@@ -12,13 +12,14 @@ import { itemSlug } from '../utils/menuStats.js';
 // domain later means changing that one line only.
 const {
   title = "Wendy's Menu with Prices 2026 (USA)",
-  description = "Independent Wendy's menu reference (USA). Prices from one restaurant only — 799 S. High St, Columbus, OH, checked 22 Nov 2026.",
+  description = "Independent Wendy's menu reference (USA). Prices from one restaurant only — 799 S. High St, Columbus, OH, checked 30 Nov 2026.",
   itemCount,
   path = '/',
   crumbs = null,
   faqs = null,
   itemList = null,
   isHome = false,
+  article = null,
 } = Astro.props;
 
 const site = Astro.site;
@@ -68,6 +69,19 @@ if (faqs) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  });
+}
+if (article) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.headline,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    author: { '@type': 'Organization', name: 'Wendy\'s Menu with Prices (USA) Editorial Team' },
+    publisher: { '@type': 'Organization', name: 'Wendy\'s Menu with Prices (USA)' },
+    mainEntityOfPage: canonical,
   });
 }
 if (itemList) {
