@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: 'Why do some drinks have no price?',
-    a: 'The 10 national drinks (Coca-Cola, Coca-Cola Zero Sugar, Diet Coke, Sprite, Dr Pepper, Diet Dr Pepper, Barq\'s Root Beer, Fanta Orange, Minute Maid Light Lemonade and Hi-C Flashin\' Fruit Punch) are only sold inside Coca-Cola Freestyle at this Columbus restaurant, so no standalone price is shown for them. Breakfast prices were verified on 30 Nov 2026, when the restaurant was checked during breakfast hours.',
+    a: 'The 10 national drinks (Coca-Cola, Coca-Cola Zero Sugar, Diet Coke, Sprite, Dr Pepper, Diet Dr Pepper, Barq\'s Root Beer, Fanta Orange, Minute Maid Light Lemonade and Hi-C Flashin\' Fruit Punch) are only sold inside Coca-Cola Freestyle at this Columbus restaurant, so no standalone price is shown for them. Breakfast prices were verified on 30 Nov 2026 and re-verified on 7 Dec 2026, when the restaurant was checked during breakfast hours.',
   },
   {
     q: "Do Wendy's prices vary between restaurants?",
@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     q: 'Why does the same item show different calories in different places?',
-    a: 'Because Wendy\'s own site disagrees with itself, and this page shows both figures instead of picking one. Jr. Cheeseburger is 260 Cal in the Biggie Bites builder but 270 Cal in Everyday Value; Jr. Bacon Cheeseburger 300 vs 350; Double Stack 370 vs 380; Crispy Chicken Sandwich 290 vs 340. Family Chili is 1,370 Cal on the category tile but 530 Cal on its item page. The nuggets listed as sides show 180 / 310 / 200 Cal in the list but 170 / 280 / 190 Cal with no dipping sauce on their item pages. None of these are reconciled here.',
+    a: 'Because Wendy\'s own site disagrees with itself, and this page shows both figures instead of picking one. Jr. Cheeseburger is 260 Cal in the Biggie Bites builder but 270 Cal in Everyday Value; Jr. Bacon Cheeseburger 300 vs 350; Double Stack 370 vs 380; Crispy Chicken Sandwich 290 vs 340. Family Chili used to be 1,370 Cal on the category tile but 530 Cal on its item page; on the 7 Dec 2026 re-check the item page also showed 1,370 Cal, so the two now agree. The nuggets listed as sides show 180 / 310 / 200 Cal in the list but 170 / 280 / 190 Cal with no dipping sauce on their item pages. None of these are reconciled here.',
   },
   {
     q: 'How much is a Coca-Cola Freestyle, and how many calories does it have?',
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: 'Does Wendy\'s sell iced tea or a Frosty-ccino?',
-    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item, so it was re-checked during breakfast hours on 30 Nov 2026 and still was not found.',
+    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item, so it was re-checked during breakfast hours on 30 Nov and 7 Dec 2026 and still was not found.',
   },
   {
     q: 'What time does this Wendy\'s open and close?',
