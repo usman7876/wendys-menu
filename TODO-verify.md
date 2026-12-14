@@ -1,10 +1,22 @@
 # TODO-verify — Wendy's Menu with Prices (USA)
 
-Single source of truth: `src/data/menu.json` (158 items, checked 22 Nov–7 Dec 2026).
-Price basis: one restaurant only — Wendy's, 799 S. High St, Columbus, OH 43206, Carryout, order.wendys.com, 22 Nov 2026 (Kids' Meals 27 Nov 2026; breakfast prices + Breakfast Burritos 30 Nov 2026; full re-check 7 Dec 2026).
+Single source of truth: `src/data/menu.json` (158 items, checked 22 Nov–14 Dec 2026).
+Price basis: one restaurant only — Wendy's, 799 S. High St, Columbus, OH 43206, Carryout, order.wendys.com, 22 Nov 2026 (Kids' Meals 27 Nov 2026; breakfast prices + Breakfast Burritos 30 Nov 2026; full re-checks 7 and 14 Dec 2026).
 Rule: a value not verified is `null` in `menu.json` and renders as "Not verified yet". Do not guess, do not copy a price from a third-party price site.
 
-## 0. Weekly check 7 Dec 2026 — DONE + DEPLOYED LIVE
+## 0. Weekly check 14 Dec 2026 — DONE, deploy pending in this run
+- Checked order.wendys.com at 799 S. High St, Columbus, OH, breakfast + lunch pre-order modes (~07:01–07:05 AM EST; site: breakfast served until 10:25 AM, lunch pre-order from 10:30 AM). All 14 lunch and 12 breakfast categories scanned.
+- NO price changes anywhere. All breakfast prices re-verified unchanged. Peppermint seasonal items still present at unchanged prices.
+- CHANGE: Nuggs Party Pack calories corrected 1,260–2,340 → Classic 2,260 Cal / Spicy 2,340 Cal (entree only, sauces excluded; 10 sauce packets included, 0–150 Cal per packet). Price unchanged $19.99. Item page shows no 1,260 Cal figure for any variant.
+- REMOVED (flagged, not deleted): Holiday Box ($11.99 on 7 Dec) no longer shown in any breakfast or lunch category at this restaurant. deals.holiday_box now status=removed, last_seen 2026-12-07; Deals page shows "Removed" instead of the price. Site has no search function to confirm further; Offers page needs sign-in (not used).
+- Kids' Meals: prices unchanged; calories still build-your-own (4PC Nuggets tile 260–630 Cal, Spicy 260–640 Cal, other tiles no calories). Note: ranges briefly read 255–630 / 275–650 in the initial lunch view, then 260–630 / 260–640 in lunch pre-order — Wendy's own pages inconsistent within the session; listed defaults (27 Nov) left as-is.
+- 10 national drinks: STILL no standalone price (only inside Coca-Cola Freestyle $2.29/$2.89/$3.39). Remain null.
+- Frosty-ccino: still not found (Coffee/Frosty, breakfast + lunch modes).
+- Still 158 items, 148 priced, 10 unverified (national drinks only).
+- Not added (untracked): Maple Bacon Chicken Croissant $4.49/540 unchanged, Egg & Cheese Biscuit $2.99/370, Honey Buddy Chicken Biscuit $3.79/490, Seasoned Potatoes Medium $2.19/400 and Large $2.59/510. Sausage Gravy & Biscuit not seen today.
+- Limitation: some multi-size items verified by tile starting price + calorie-range endpoints only; middle size not individually clicked (Vanilla Frosty, non-peppermint Fusion/Swirl, other lemonades/Sprite Watermelon, Sparkling Energy, Cold Brew with Cream flavors).
+
+## 0b. Weekly check 7 Dec 2026 — DONE + DEPLOYED LIVE
 - Checked order.wendys.com at 799 S. High St, Columbus, OH, breakfast hours (06:55–07:04 AM EST; breakfast mode from 07:03 AM, breakfast served until 10:25 AM per the site, lunch pre-order from 10:30 AM). First session opened in lunch/pre-order mode with no Breakfast category; re-selecting the restaurant and choosing "Order Breakfast" loaded breakfast.
 - ONE change: Family Chili calories corrected 530 → 1,370 Cal — the item page now agrees with the category tile (was the last open tile-vs-page discrepancy). Price unchanged $14.99. `calories_alt` removed, note updated.
 - NEW: Nuggs Party Pack added — $19.99, 1,260–2,340 Cal range, Chicken category (https://order.wendys.com/us/en/menu/101/31047), first seen 7 Dec 2026.
@@ -15,9 +27,11 @@ Rule: a value not verified is `null` in `menu.json` and renders as "Not verified
 - Frosty-ccino: still not found (re-checked in Coffee/Frosty, lunch + breakfast modes, and national categories).
 - Now 158 items, 148 priced, 10 unverified (national drinks only).
 - Not added (untracked, not confirmed new): Maple Bacon Chicken Croissant $4.49/540, Egg & Cheese Biscuit, Honey Buddy Chicken Biscuit, Sausage Gravy & Biscuit — same scope rule as 30 Nov.
-- Deploy: [to be filled after deploy]
+- Deploy: DEPLOYED LIVE 7 Dec 2026 (commit c6c0f35 on main, "Weekly menu check 7 Dec 2026: Family Chili corrected to 1,370 Cal, Holiday Box $11.99 verified, Nuggs Party Pack added", 27 files; temp Codespace deleted; temp branch temp-zip-2026-12-07 deleted; live site verified — sides/chicken/deals pages 200, Family Chili 1370 Cal, Nuggs $19.99, Holiday Box $11.99, footer "Data checked 7 December 2026"). Deploy took ~3h in the browser (Codespace creation initially failed "Codespace creation is disabled"; direct VS Code ZIP upload failed twice, temp branch used as conduit).
+- FLAGSHIP DISCREPANCY FOUND 7 Dec 2026: src/pages/wendys-menu-prices.astro is ALREADY tracked in main (present in HEAD 82d5586, history back through 0c539b6/f3777ce/dd4e470; 111 lines) — the live /wendys-menu-prices page is that older, data-driven version, NOT the rebuilt flagship (local file ~25 KB with stat tiles/FAQs/JSON-LD). The ZIP correctly excluded the rebuilt file and the commit did not touch it, so the rebuilt flagship is still NOT live; the old page is live and renders the new data (158 items). The gate still stands: deploy the rebuilt flagship only when Muhammad says "try again". Do NOT delete the repo's tracked file without explicit approval — the homepage search jumps to /wendys-menu-prices and deleting it would break the live site.
+- Side effect: the browser STOPPED (not deleted) the pre-existing Codespace "expert rotary-phone" (subway-menu-nextjs) to free a running-Codespace slot (limit 2 running). It can be restarted; nothing was deleted.
 
-## 0b. Weekly check 30 Nov 2026 — DONE + DEPLOYED LIVE
+## 0c. Weekly check 30 Nov 2026 — DONE + DEPLOYED LIVE
 - Checked order.wendys.com at 799 S. High St, Columbus, OH, breakfast hours (~7:00–7:05 AM EST). All 10 breakfast prices VERIFIED: Breakfast Baconator $4.59 (calories corrected 680 → 630), Sausage, Egg & Cheese Biscuit $3.99, Bacon, Egg & Cheese Biscuit $3.99, Sausage, Egg & Swiss Croissant $4.39, Bacon, Egg & Swiss Croissant $4.39, Seasoned Potatoes — Small $1.69, French Toast Sticks 4 PC $3.19, 6 PC $4.19, Honey Butter Biscuit $1.39, Sausage Biscuit $2.19.
 - NEW items added: Breakfast Burrito, Bacon $4.59/700 Cal (https://order.wendys.com/us/en/menu/155/31599) and Breakfast Burrito, Sausage $4.59/820 Cal (https://order.wendys.com/us/en/menu/155/31644), both with allergens Milk/Egg/Soy/Wheat from the Nutrition tab.
 - No other price changes; nothing removed. Frosty-ccino still not found. Peppermint seasonal items still present at unchanged prices.
@@ -31,7 +45,7 @@ Rule: a value not verified is `null` in `menu.json` and renders as "Not verified
 - These are available inside Coca-Cola Freestyle; the Freestyle price is not their standalone price. Do not use the Freestyle price as theirs.
 
 ## 2. Items not found at the sample restaurant — needs a morning / re-check
-- Frosty-ccino — not in Frosty or Coffee categories at Columbus; no US price/calories found on wendys.com or order.wendys.com. Breakfast item, re-checked in the morning 30 Nov and 7 Dec 2026, still not found.
+- Frosty-ccino — not in Frosty or Coffee categories at Columbus; no US price/calories found on wendys.com or order.wendys.com. Breakfast item, re-checked in the morning 30 Nov, 7 Dec and 14 Dec 2026, still not found.
 - Oatmeal Bar — not found on the official site (404). Not listed as a menu item.
 - Iced Coffee (standalone) — no separate item; Cold Brew is the only iced coffee-type drink there.
 - Iced Tea (standalone) — no item listed; wendys.com search for "iced tea" returned nothing.
@@ -67,4 +81,4 @@ Rule: a value not verified is `null` in `menu.json` and renders as "Not verified
 - Re-check breakfast prices in the morning, and re-check Frosty-ccino.
 - Do not change a price from a competitor site or a national average.
 
-Last updated: 7 Dec 2026, from menu.json checked 22 Nov–7 Dec 2026 (weekly check 7 Dec: Family Chili corrected to 1,370 Cal, Holiday Box $11.99 verified, Nuggs Party Pack added).
+Last updated: 14 Dec 2026, from menu.json checked 22 Nov–14 Dec 2026 (weekly check 14 Dec: no price changes; Nuggs Party Pack calories corrected to 2,260/2,340; Holiday Box removed at this restaurant).

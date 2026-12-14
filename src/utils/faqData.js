@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: 'Why do some drinks have no price?',
-    a: 'The 10 national drinks (Coca-Cola, Coca-Cola Zero Sugar, Diet Coke, Sprite, Dr Pepper, Diet Dr Pepper, Barq\'s Root Beer, Fanta Orange, Minute Maid Light Lemonade and Hi-C Flashin\' Fruit Punch) are only sold inside Coca-Cola Freestyle at this Columbus restaurant, so no standalone price is shown for them. Breakfast prices were verified on 30 Nov 2026 and re-verified on 7 Dec 2026, when the restaurant was checked during breakfast hours.',
+    a: 'The 10 national drinks (Coca-Cola, Coca-Cola Zero Sugar, Diet Coke, Sprite, Dr Pepper, Diet Dr Pepper, Barq\'s Root Beer, Fanta Orange, Minute Maid Light Lemonade and Hi-C Flashin\' Fruit Punch) are only sold inside Coca-Cola Freestyle at this Columbus restaurant, so no standalone price is shown for them. Breakfast prices were verified on 30 Nov 2026 and re-verified on 7 and 14 Dec 2026, when the restaurant was checked during breakfast hours.',
   },
   {
     q: "Do Wendy's prices vary between restaurants?",
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     q: 'Does Wendy\'s sell iced tea or a Frosty-ccino?',
-    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item, so it was re-checked during breakfast hours on 30 Nov and 7 Dec 2026 and still was not found.',
+    a: 'Not at this restaurant, as far as the official site shows. No standalone iced tea was listed, no separate iced coffee other than Cold Brew, and no Frosty-ccino was found in the Frosty or Coffee categories — so all three say “Not verified yet” here. Frosty-ccino is a breakfast item, so it was re-checked during breakfast hours on 30 Nov, 7 Dec and 14 Dec 2026 and still was not found.',
   },
   {
     q: 'What time does this Wendy\'s open and close?',

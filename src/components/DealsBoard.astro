@@ -92,7 +92,7 @@ const photo = (name) => dealPhoto(name);
     <span class="cal">{deals.holiday_box.contents}. {deals.holiday_box.note}</span>
   </div>
   <span class="dots" aria-hidden="true"></span>
-  <span class="price">{money(deals.holiday_box.price)}</span>
+  <span class="price">{deals.holiday_box.status === 'removed' ? 'Removed' : money(deals.holiday_box.price)}</span>
 </div>
 <p><strong>{deals.new_user_banner}</strong></p>
 <p><strong>National offers page:</strong> {deals.national_offers.headline} {deals.national_offers.app_offers_total} app offers listed in total, with no end dates shown — {deals.national_offers.app_offers_named.join('; ')}. {deals.national_offers.app_offers_note} <a href={deals.national_offers.source_url} target="_blank" rel="noopener">Offers on wendys.com ↗</a></p>

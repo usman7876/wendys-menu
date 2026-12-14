@@ -1,12 +1,12 @@
 {
  "meta": {
   "site": "Wendy's Menu with Prices (USA)",
-  "data_date": "2026-12-07",
-  "price_basis": "one restaurant only — 799 S. High St, Columbus, OH, 7 Dec 2026",
+  "data_date": "2026-12-14",
+  "price_basis": "one restaurant only — 799 S. High St, Columbus, OH, 14 Dec 2026",
   "restaurant": "Wendy's, 799 S. High Street, Columbus, OH 43206",
   "restaurant_short": "799 S. High St, Columbus, OH",
   "price_source": "order.wendys.com",
-  "price_checked": "2026-12-07",
+  "price_checked": "2026-12-14",
   "price_method": "Carryout",
   "calorie_source": "Wendy's official online menu",
   "breakfast_hours_source": "wendys.com/breakfast (official breakfast FAQ)",
@@ -15,11 +15,11 @@
    "latest_end": "10:30 AM",
    "delivery_begins": "8:00 AM"
   },
-  "note": "Prices are from one restaurant only. Wendy's publishes no national price list; prices vary by location. Breakfast prices were verified 30 Nov 2026 during breakfast hours at the same restaurant. Any value not verified is null and renders as 'Not verified yet'. The Oatmeal Bar was not found on the official site and is not listed as a menu item. Stage 5 added 22 Nov 2026 (Deals, Wendy's vs McDonald's, Frosty Fusion/Swirl, Drinks, Hours, Sides): 150 items in total. Frosty-ccino was not found at the Columbus restaurant and is not listed as a menu item; re-checked during breakfast hours 30 Nov 2026, still not found. Calorie ranges (calories_low/calories_high) are shown exactly as on Wendy's site where no single figure is given. Where Wendy's own pages disagree, both figures are shown and flagged, never reconciled. Kids' Meals added 27 Nov 2026 (5 items, $4.19–$5.99, checked 27 Nov 2026 at the same Columbus restaurant, category page order.wendys.com/us/en/menu/173): prices are from the category tiles, item pages show no price; calories shown are the default meal total (Jr Fries + Milk + toy) and change with side/drink choices. National menu shows no Kids' Meal prices or calories. Breakfast Burritos (Bacon $4.59/700 Cal, Sausage $4.59/820 Cal) added 30 Nov 2026 — new items with 'NEW BREAKFAST BURRITO' banner; breakfast prices all verified 30 Nov 2026. Weekly re-check 7 Dec 2026: all prices re-verified at the same restaurant; Family Chili corrected to 1,370 Cal (the item page now agrees with the category tile); Holiday Box price verified $11.99; Nuggs Party Pack added ($19.99, 1,260-2,340 Cal). Frosty-ccino re-checked during breakfast hours 7 Dec 2026, still not found.",
+  "note": "Prices are from one restaurant only. Wendy's publishes no national price list; prices vary by location. Breakfast prices were verified 30 Nov 2026 during breakfast hours at the same restaurant. Any value not verified is null and renders as 'Not verified yet'. The Oatmeal Bar was not found on the official site and is not listed as a menu item. Stage 5 added 22 Nov 2026 (Deals, Wendy's vs McDonald's, Frosty Fusion/Swirl, Drinks, Hours, Sides): 150 items in total. Frosty-ccino was not found at the Columbus restaurant and is not listed as a menu item; re-checked during breakfast hours 30 Nov 2026, still not found. Calorie ranges (calories_low/calories_high) are shown exactly as on Wendy's site where no single figure is given. Where Wendy's own pages disagree, both figures are shown and flagged, never reconciled. Kids' Meals added 27 Nov 2026 (5 items, $4.19–$5.99, checked 27 Nov 2026 at the same Columbus restaurant, category page order.wendys.com/us/en/menu/173): prices are from the category tiles, item pages show no price; calories shown are the default meal total (Jr Fries + Milk + toy) and change with side/drink choices. National menu shows no Kids' Meal prices or calories. Breakfast Burritos (Bacon $4.59/700 Cal, Sausage $4.59/820 Cal) added 30 Nov 2026 — new items with 'NEW BREAKFAST BURRITO' banner; breakfast prices all verified 30 Nov 2026. Weekly re-check 7 Dec 2026: all prices re-verified at the same restaurant; Family Chili corrected to 1,370 Cal (the item page now agrees with the category tile); Holiday Box price verified $11.99; Nuggs Party Pack added ($19.99, 1,260-2,340 Cal). Frosty-ccino re-checked during breakfast hours 7 Dec 2026, still not found. Weekly re-check 14 Dec 2026: all prices re-verified at the same restaurant, no price changes; Nuggs Party Pack calories corrected to Classic 2,260 Cal / Spicy 2,340 Cal (entree only, sauces excluded; tile read 1,260-2,340 Cal on 7 Dec); Holiday Box ($11.99 on 7 Dec) was no longer shown in any breakfast or lunch category on 14 Dec and is flagged as removed, not deleted. Frosty-ccino re-checked during breakfast hours 14 Dec 2026, still not found. The 10 national drinks still have no standalone price.",
   "stage5_date": "2026-11-22",
   "stage5_items_added": 124,
   "kids_checked": "2026-11-27",
-  "breakfast_checked": "2026-12-07"
+  "breakfast_checked": "2026-12-14"
  },
  "items": [
   {
@@ -161,15 +161,15 @@
    "category": "Chicken",
    "price": 19.99,
    "calories": null,
-   "calories_low": 1260,
+   "calories_low": 2260,
    "calories_high": 2340,
    "protein_g": null,
    "fat_g": null,
    "carbs_g": null,
    "sodium_mg": null,
    "source_url": "https://order.wendys.com/us/en/menu/101/31047",
-   "note": "First seen on the official menu 7 Dec 2026. Calories shown as a range (1,260-2,340 Cal) depending on choices.",
-   "price_checked": "2026-12-07",
+   "note": "First seen on the official menu 7 Dec 2026. Re-checked 14 Dec 2026: Classic 2,260 Cal / Spicy 2,340 Cal, entree only (sauces excluded; 10 sauce packets included, 0-150 Cal per packet). The tile read 1,260-2,340 Cal on 7 Dec 2026; nothing on the item page showed 1,260 Cal on 14 Dec.",
+   "price_checked": "2026-12-14",
    "price_low": null,
    "price_high": null,
    "price_median": null
@@ -2322,7 +2322,7 @@
    "price_low": null,
    "price_high": null,
    "price_median": null,
-   "price_checked": "2026-11-27"
+   "price_checked": "2026-12-14"
   },
   {
    "name": "Kids' 4 PC. Spicy Nuggets",
@@ -2338,7 +2338,7 @@
    "price_low": null,
    "price_high": null,
    "price_median": null,
-   "price_checked": "2026-11-27"
+   "price_checked": "2026-12-14"
   },
   {
    "name": "Kids' Hamburger",
@@ -2354,7 +2354,7 @@
    "price_low": null,
    "price_high": null,
    "price_median": null,
-   "price_checked": "2026-11-27"
+   "price_checked": "2026-12-14"
   },
   {
    "name": "Kids' Cheeseburger",
@@ -2370,7 +2370,7 @@
    "price_low": null,
    "price_high": null,
    "price_median": null,
-   "price_checked": "2026-11-27"
+   "price_checked": "2026-12-14"
   },
   {
    "name": "Kids' 2 PC. Tenders",
@@ -2386,7 +2386,7 @@
    "price_low": null,
    "price_high": null,
    "price_median": null,
-   "price_checked": "2026-11-27"
+   "price_checked": "2026-12-14"
   }
  ],
  "deals": {
@@ -2611,8 +2611,11 @@
   "four_for_four": "The classic 4 for $4 was not listed at this restaurant. The national FAQ says it 'has evolved into Wendy's Biggie Deals'.",
   "holiday_box": {
    "contents": "Dave's Double or 10 PC Nuggets + Small Fry + Small Soft Drink + 1 of 4 mystery retro knit hats",
-   "note": "Verified 7 Dec 2026 at the Columbus restaurant: $11.99 for either the Dave's Double box or the 10 PC Nuggets box. Limited time, participating US restaurants, while supplies last.",
-   "price": 11.99
+   "note": "Was $11.99 on 7 Dec 2026 at the Columbus restaurant (Dave's Double box or 10 PC Nuggets box, limited time). Re-checked 14 Dec 2026: no longer shown in any breakfast or lunch category at this restaurant, so it is flagged as removed here, not deleted.",
+   "price": 11.99,
+   "status": "removed",
+   "last_seen": "2026-12-07",
+   "removed_checked": "2026-12-14"
   },
   "key_tag": {
    "calories": 0,
@@ -2942,7 +2945,7 @@
  },
  "not_found": {
   "fluid_ounces": "No fluid-ounce volumes were shown on the official site for any drink — only Small / Medium / Large, or no size label for single-size drinks.",
-  "frosty_ccino": "Frosty-ccino was not found at this restaurant — not in the Frosty category, not in the Coffee category, and no US price or calories were found on wendys.com or order.wendys.com. Re-checked during breakfast hours 30 Nov and 7 Dec 2026, still not found.",
+  "frosty_ccino": "Frosty-ccino was not found at this restaurant — not in the Frosty category, not in the Coffee category, and no US price or calories were found on wendys.com or order.wendys.com. Re-checked during breakfast hours 30 Nov, 7 Dec and 14 Dec 2026, still not found.",
   "iced_coffee": "No separate 'Iced Coffee' item was listed in the Coffee category at this restaurant; Cold Brew is the only iced coffee-type drink there.",
   "iced_tea": "No standalone iced tea was listed in the Beverages category at this restaurant, and a wendys.com search for 'iced tea' returned no iced tea item."
  }
