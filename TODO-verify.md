@@ -1,10 +1,21 @@
 # TODO-verify — Wendy's Menu with Prices (USA)
 
-Single source of truth: `src/data/menu.json` (158 items, checked 22 Nov–14 Dec 2026).
-Price basis: one restaurant only — Wendy's, 799 S. High St, Columbus, OH 43206, Carryout, order.wendys.com, 22 Nov 2026 (Kids' Meals 27 Nov 2026; breakfast prices + Breakfast Burritos 30 Nov 2026; full re-checks 7 and 14 Dec 2026).
+Single source of truth: `src/data/menu.json` (158 items, checked 22 Nov–21 Dec 2026).
+Price basis: one restaurant only — Wendy's, 799 S. High St, Columbus, OH 43206, Carryout, order.wendys.com, 22 Nov 2026 (Kids' Meals 27 Nov 2026; breakfast prices + Breakfast Burritos 30 Nov 2026; full re-checks 7, 14 and 21 Dec 2026).
 Rule: a value not verified is `null` in `menu.json` and renders as "Not verified yet". Do not guess, do not copy a price from a third-party price site.
 
-## 0. Weekly check 14 Dec 2026 — DONE, deploy pending in this run
+## 0. Weekly check 21 Dec 2026 — DONE (deploy line added after push)
+- Checked order.wendys.com at 799 S. High St, Columbus, OH, Carryout, breakfast (~07:01–07:45 AM EST, breakfast until 10:25 AM) + lunch pre-order. Four passes were needed: Wendy's site served inconsistent figures between loads at the same restaurant header (first pass showed much higher prices that later passes did not confirm — discarded; two different combo lists in one morning; baked-potato tiles vs item pages differ; Everyday Value vs Hamburgers/Chicken category prices differ for the same Jr. items). Only values confirmed on item pages / repeated passes were published; disagreements flagged in menu.json, never reconciled.
+- PRICE CHANGE: Classic Chocolate Frosty — Large and Vanilla Frosty — Large $3.49 → $3.69, calories 510 → 490. No other item price changes; all breakfast prices re-verified unchanged; Peppermint seasonal items still present.
+- CALORIE CORRECTIONS (item pages): Cookie Dough Fusion Medium 740 → 750 (both bases), Caramel Crunch Vanilla Fusion Medium 580 → 560, Strawberry Vanilla Swirl Medium 450 → 460, Caramel Vanilla Swirl Medium 460 → 470, Cheese Fries 470 → 420, Pineapple Mango Lemonade Small 230 → 220, Strawberry Lemonade Medium 380 → 340, Sprite Watermelon Small 170 → 210 / Medium 260 → 290, Chocolate Cold Brew with Cream Large 280 → 270, Cold Brew with Cream and Sugar Small 110 → 120.
+- ALLERGENS verified 21 Dec: Cinnabon Pull-Apart and Cookie Dough Frosty Fusion (all sizes/bases) — Milk, Egg, Soy, Wheat.
+- DEALS: Everyday Value list changed (now 8 tiles: Crispy Chicken $1.99/330, Jr. Cheeseburger $1.99/290, 4 PC Nuggets $1.99/180, 4 PC Spicy $1.99/190, Jr. Bacon $2.99/380, Double Stack $2.99/410, Bacon Double Stack $3.49/470, Crispy Chicken BLT $3.49/420; Jr. Hamburger and Jr. Cheeseburger Deluxe no longer in Everyday Value but still in Hamburgers $1.99/230 and $2.59/340). Biggie Bags: Jr. Cheeseburger Biggie Bag no longer shown (flagged removed, last seen 14 Dec); Crispy Chicken BLT Biggie Bag $6.00 now shown (contents not opened). Biggie Bites choices updated from item page (adds Double Stack 380). Combos list replaced with final-pass list (Dave's $7.99, Dave's Double $8.99, Dave's Triple $10.69, Baconator $10.69, Son of Baconator $8.89, Big Bacon Classic Double $9.69 / Triple $10.69, Classic/Spicy Chicken $8.79, Asiago Ranch Chicken Club $9.79, Grilled Chicken Ranch Wrap $9.29); an earlier same-morning list differed — flagged in combos_note. 10 PC Nugget / 3 PC / 4 PC Tenders Combos not in 21 Dec list.
+- Holiday Box still absent (removed flag kept, re-checked 21 Dec). Frosty-ccino still not found. Oatmeal Bar still absent (one unconfirmed first-pass sighting withdrawn). 10 national drinks still no standalone price. Kids' Meals prices unchanged, calories still build-your-own ranges.
+- Still 158 items, 148 priced, 10 unverified (national drinks only). Flagship wendys-menu-prices.astro excluded from push (gate unchanged).
+- Untracked, unchanged: Maple Bacon Chicken Croissant $4.49/540, Egg & Cheese Biscuit $2.99/370, Honey Buddy Chicken Biscuit $3.79/490, Seasoned Potatoes M $2.19/400 L $2.59/510. Sausage Gravy & Biscuit not seen.
+
+## 0a. Weekly check 14 Dec 2026 — DONE + DEPLOYED LIVE
+- Deploy: commit 9986719 on main via GitHub connector push-files (11 files; flagship wendys-menu-prices.astro excluded, still NOT live — gate unchanged); live verified by curl: home/chicken/deals 200, footer "Data checked 14 December 2026", Nuggs 2260–2340 Cal, Holiday Box "Removed". Source ZIP in hidden_files/wendys-source-2026-12-14.zip.
 - Checked order.wendys.com at 799 S. High St, Columbus, OH, breakfast + lunch pre-order modes (~07:01–07:05 AM EST; site: breakfast served until 10:25 AM, lunch pre-order from 10:30 AM). All 14 lunch and 12 breakfast categories scanned.
 - NO price changes anywhere. All breakfast prices re-verified unchanged. Peppermint seasonal items still present at unchanged prices.
 - CHANGE: Nuggs Party Pack calories corrected 1,260–2,340 → Classic 2,260 Cal / Spicy 2,340 Cal (entree only, sauces excluded; 10 sauce packets included, 0–150 Cal per packet). Price unchanged $19.99. Item page shows no 1,260 Cal figure for any variant.
@@ -81,4 +92,4 @@ Rule: a value not verified is `null` in `menu.json` and renders as "Not verified
 - Re-check breakfast prices in the morning, and re-check Frosty-ccino.
 - Do not change a price from a competitor site or a national average.
 
-Last updated: 14 Dec 2026, from menu.json checked 22 Nov–14 Dec 2026 (weekly check 14 Dec: no price changes; Nuggs Party Pack calories corrected to 2,260/2,340; Holiday Box removed at this restaurant).
+Last updated: 21 Dec 2026, from menu.json checked 22 Nov–21 Dec 2026 (weekly check 21 Dec: Frosty Large $3.69/490; calorie corrections; Everyday Value/Biggie Bags/combos updated; site served inconsistent figures between loads — flagged, not reconciled).

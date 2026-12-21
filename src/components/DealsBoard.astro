@@ -16,7 +16,7 @@ const choiceCal = (c) =>
 const photo = (name) => dealPhoto(name);
 ---
 <h3>Biggie Deals</h3>
-<p class="board-sub">Checked 22 Nov 2026 · {priceBasis} · {deals.biggie_note}</p>
+<p class="board-sub">Checked 21 Dec 2026 · {priceBasis} · {deals.biggie_note}</p>
 
 <article class="deal-card">
   <img src={photo(bites.name)} alt={bites.name} width="1920" height="1280" loading="lazy" decoding="async" />
@@ -34,8 +34,8 @@ const photo = (name) => dealPhoto(name);
     <img src={photo(bag.name)} alt={bag.name} width="1920" height="1280" loading="lazy" decoding="async" />
     <div class="deal-card-body">
       <p class="deal-name">{bag.name}</p>
-      <p class="deal-price">{money(bag.price)}</p>
-      <p class="cal">{bag.contents} · Calories: Not verified yet — no total shown for the bundle</p>
+      <p class="deal-price">{bag.status === 'removed' ? 'Removed' : money(bag.price)}</p>
+      <p class="cal">{bag.contents ? `${bag.contents} · ` : ''}{bag.note ? `${bag.note} ` : ''}Calories: Not verified yet — no total shown for the bundle</p>
     </div>
   </article>
 ))}
