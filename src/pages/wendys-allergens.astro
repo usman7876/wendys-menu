@@ -29,8 +29,8 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="Wendy's Allergens 2026 | The 9 Major Allergens"
-  description="Wendy's allergen guide for the USA: the 9 major allergens Wendy's lists, the cross-contact warning, and how to check any item on the official menu."
+  title="Wendy's Allergens 2026: 9 Major Allergens & Guide"
+  description={`Wendy's allergens: Milk, Eggs, Fish, Shellfish, Tree Nuts, Peanuts, Wheat, Soybean, Sesame. ${ALLERGEN_VERIFIED_COUNT} variants verified item by item; cross contact is possible.`}
   itemCount={items.length}
   path="/wendys-allergens"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Nutrition', href: '/wendys-nutrition/' }, { label: 'Allergens' }]}
@@ -40,6 +40,7 @@ const faqs = [
   <section class="board page-head" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Allergens 2026</h1>
     <p class="board-sub">The 9 major allergens Wendy's lists on its US menu — and how to check any item before you order.</p>
+    <p class="basis"><strong>Quick answer:</strong> Wendy's lists 9 major allergens in the USA — Milk, Eggs, Fish, Crustacean Shellfish, Tree Nuts, Peanuts, Wheat, Soybean and Sesame. No item can be guaranteed completely free of allergens because cross contact is possible.</p>
     <p class="basis">Source: <a href="https://www.wendys.com/nutrition-allergens" target="_blank" rel="noopener">Wendy's official Nutrition &amp; Food Allergens page ↗</a>, checked 27 Nov 2026. <strong>Only {ALLERGEN_VERIFIED_COUNT} of {VARIANT_COUNT} variants have verified allergens so far</strong> — see the table below. The other {VARIANT_COUNT - ALLERGEN_VERIFIED_COUNT} have not been checked yet, so no allergen is printed for them. If you have an allergy, check the official item page or ask at the restaurant; do not rely on a fan site.</p>
   </section>
 

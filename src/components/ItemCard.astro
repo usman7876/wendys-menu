@@ -33,7 +33,7 @@ const nutrients = [
 <article class="menu-card tilt" id={`item-${itemSlug(item.name)}`} data-name={item.name.toLowerCase()} data-category={item.category} tabindex="0">
   {photo && (
     <figure class="card-photo">
-      <img src={photo} alt={item.name} width="1920" height="1280" loading="lazy" decoding="async" />
+      <img src={photo} alt={`${item.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" />
     </figure>
   )}
   <div class="card-body">

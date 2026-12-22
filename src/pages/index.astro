@@ -34,12 +34,12 @@ const evMin = Math.min(...menuData.deals.everyday_value.map((d) => d.price));
 // exactly-matching photo. Cards link to the category's own page.
 const catCards = Object.entries(byCategory).map(([category, catItems]) => {
   const withPhoto = catItems.find((i) => itemPhoto(i.name) !== null);
-  return { category, slug: categorySlug(category), photo: withPhoto ? itemPhoto(withPhoto.name) : null, photoAlt: withPhoto ? withPhoto.name : '' };
+  return { category, slug: categorySlug(category), photo: withPhoto ? itemPhoto(withPhoto.name) : null, photoAlt: withPhoto ? `${withPhoto.name} — illustrative image` : '' };
 });
 ---
 <BaseLayout
-  title="Wendy's Menu with Prices 2026 (USA)"
-  description={`Wendy's menu with prices and calories: ${HEADLINE_COUNT}, checked ${DATA_DATE_SHORT} at one Columbus restaurant. Search and filter by category.`}
+  title="Wendy's Menu Prices 2026: Full Menu & Calories (USA)"
+  description={`Wendy's menu prices and calories: Dave's Single ${formatPrice(items.find((i) => i.name === "Dave's Single").price)}, Baconator ${formatPrice(items.find((i) => i.name === 'Baconator').price)} — ${HEADLINE_COUNT}, checked ${DATA_DATE_SHORT} in Columbus.`}
   itemCount={items.length}
   path="/"
   isHome
@@ -49,8 +49,9 @@ const catCards = Object.entries(byCategory).map(([category, catItems]) => {
   <section class="hero" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Menu with Prices 2026 (USA)</h1>
     <p class="lede">This is the Wendy's menu with prices and calories for {HEADLINE_COUNT} — every price checked 22 Nov–{DATA_DATE_SHORT} at one restaurant in Columbus, Ohio, on Wendy's official online menu.</p>
+    <p class="basis"><strong>Quick answer:</strong> a Dave's Single costs {formatPrice(items.find((i) => i.name === "Dave's Single").price)} (560 Cal) and a Baconator {formatPrice(items.find((i) => i.name === 'Baconator').price)} (890 Cal) at the one Columbus restaurant checked on {DATA_DATE_SHORT}. Wendy's publishes no national price list, so prices vary by location.</p>
     <figure class="hero-photo tilt" tabindex="0">
-      <img src="/images/hero.webp" alt="Cheeseburger, fries and a chocolate Frosty" width="1920" height="1280" decoding="async" fetchpriority="high" />
+      <img src="/images/hero.webp" alt="Illustrative image of a cheeseburger, fries and a chocolate Frosty" width="1920" height="1280" decoding="async" fetchpriority="high" />
     </figure>
     <div class="stats">
       <div class="stat"><b>{PRODUCT_COUNT}</b><span>products, {VARIANT_COUNT} variants</span></div>
@@ -100,7 +101,7 @@ const catCards = Object.entries(byCategory).map(([category, catItems]) => {
     <h2 id="deals-heading">Deals</h2>
     <p class="board-sub">Biggie Deals and Everyday Value — checked {DATA_DATE_SHORT} at the same one Columbus restaurant.</p>
     <figure class="hero-photo tilt" tabindex="0">
-      <img src={dealPhoto('Jr. Cheeseburger Biggie Bag')} alt="Jr. Cheeseburger Biggie Bag" width="1920" height="1280" loading="lazy" decoding="async" />
+      <img src={dealPhoto('Jr. Cheeseburger Biggie Bag')} alt="Jr. Cheeseburger Biggie Bag — illustrative image" width="1920" height="1280" loading="lazy" decoding="async" />
     </figure>
     <ul class="teaser-list">
       <li><b>{bagPrice !== null ? formatPrice(bagPrice) : 'Not verified yet'}</b>Biggie Bags — a sandwich, 4 PC Nuggets, a Jr. Fry and a Small Soft Drink.</li>

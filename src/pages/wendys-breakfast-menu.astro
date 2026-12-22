@@ -18,7 +18,7 @@ const thisRest = hours.breakfast_this_restaurant;
 ---
 <BaseLayout
   title="Wendy's Breakfast Menu 2026 | Hours & Prices"
-  description={`Wendy's breakfast menu: ${breakfastItems.length} items with verified prices and calories, checked ${DATA_DATE_SHORT} in Columbus. Ends 10:30 AM at the latest.`}
+  description={`Wendy's breakfast menu prices: ${breakfastItems.length} items from $1.69, Breakfast Baconator $4.59 — checked ${DATA_DATE_SHORT} in Columbus. Ends 10:30 AM at the latest.`}
   itemCount={items.length}
   path="/wendys-breakfast-menu"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices/' }, { label: 'Breakfast' }]}
@@ -29,6 +29,7 @@ const thisRest = hours.breakfast_this_restaurant;
   <section class="board page-head" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Breakfast Menu 2026</h1>
     <p class="board-sub">{breakfastItems.length} breakfast items · prices and calories verified {DATA_DATE_SHORT} at Wendy's, 799 S. High St, Columbus, OH, during breakfast hours.</p>
+    <p class="basis"><strong>Quick answer:</strong> Wendy's breakfast ends at 10:30 AM at the latest nationally, and prices here run $1.69–$4.59 across {breakfastItems.length} items, checked {DATA_DATE_SHORT} in Columbus during breakfast hours.</p>
     <p class="basis">What time does Wendy's stop serving breakfast? At the latest 10:30 AM, according to Wendy's official breakfast FAQ — this Columbus restaurant's location page said breakfast ends at 11:00 AM on Sunday, 22 Nov 2026. Breakfast prices were verified on 30 Nov 2026 and re-verified on 7, 14 and 21 Dec 2026, when the same Columbus restaurant was checked during breakfast hours (from about 7:00 AM). Prices are from one restaurant only and vary by location — they are never guessed.</p>
   </section>
 

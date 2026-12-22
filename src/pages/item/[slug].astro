@@ -90,7 +90,8 @@ const faqs = [
   },
 ];
 
-const title = `Wendy's ${product.name} Price 2026`;
+const titleLong = `Wendy's ${product.name} Price & Calories 2026`;
+const title = titleLong.length <= 58 ? titleLong : `Wendy's ${product.name} Price 2026`;
 const description = priceSummary
   ? `${product.name} at Wendy's: ${priceSummary}${calSummary ? `, ${calSummary}` : ''}, checked ${DATA_DATE_SHORT} at one Columbus restaurant. Every size and flavour listed.`
   : `${product.name} at Wendy's: price not verified yet at one Columbus restaurant, checked ${DATA_DATE_SHORT}${calSummary ? `, ${calSummary}` : ''}. No figure is guessed here.`;
@@ -115,7 +116,7 @@ const sourceUrls = [...new Set(variants.map((v) => v.source_url).filter(Boolean)
     </p>
     {photo && (
       <figure class="hero-photo tilt" tabindex="0">
-        <img src={photo} alt={photoVariant.name} width="1920" height="1280" loading="lazy" decoding="async" />
+        <img src={photo} alt={`${photoVariant.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" />
       </figure>
     )}
     <p class="basis">Prices are for <strong>{PRICE_BASIS}</strong>, Carryout, from order.wendys.com. Wendy's publishes no national price list, so your local restaurant may charge more or less. Anything not verified says “Not verified yet”. This is an independent fan site, not affiliated with Wendy's.</p>

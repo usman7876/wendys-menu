@@ -20,7 +20,7 @@ const photo = (name) => dealPhoto(name);
 <p class="board-sub">Checked {DATA_DATE_SHORT} · {priceBasis} · {deals.biggie_note}</p>
 
 <article class="deal-card">
-  <img src={photo(bites.name)} alt={bites.name} width="1920" height="1280" loading="lazy" decoding="async" />
+  <img src={photo(bites.name)} alt={`${bites.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" />
   <div class="deal-card-body">
     <p class="deal-name">{bites.name} — {bites.description}</p>
     <p class="deal-price">{money(bites.price)}</p>
@@ -32,7 +32,7 @@ const photo = (name) => dealPhoto(name);
 
 {[...bags, bundle].map((bag) => (
   <article class="deal-card">
-    <img src={photo(bag.name)} alt={bag.name} width="1920" height="1280" loading="lazy" decoding="async" />
+    <img src={photo(bag.name)} alt={`${bag.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" />
     <div class="deal-card-body">
       <p class="deal-name">{bag.name}</p>
       <p class="deal-price">{bag.status === 'removed' ? 'Removed' : money(bag.price)}</p>
@@ -48,7 +48,7 @@ const photo = (name) => dealPhoto(name);
   <tbody>
     {deals.everyday_value.map((d) => (
       <tr>
-        <td data-label="Photo"><img class="table-thumb" src={photo(d.name)} alt={d.name} width="1920" height="1280" loading="lazy" decoding="async" /></td>
+        <td data-label="Photo"><img class="table-thumb" src={photo(d.name)} alt={`${d.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" /></td>
         <td data-label="Item"><strong>{d.name}</strong></td>
         <td data-label="Price">{money(d.price)}</td>
         <td data-label="Calories">{cal(d.calories)}</td>
@@ -66,7 +66,7 @@ const photo = (name) => dealPhoto(name);
   <tbody>
     {deals.combos.map((d) => (
       <tr>
-        <td data-label="Photo"><img class="table-thumb" src={photo(d.name)} alt={d.name} width="1920" height="1280" loading="lazy" decoding="async" /></td>
+        <td data-label="Photo"><img class="table-thumb" src={photo(d.name)} alt={`${d.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" /></td>
         <td data-label="Combo"><strong>{d.name}</strong>{d.contents ? <><br />{d.contents}</> : ''}</td>
         <td data-label="Price">{money(d.price)}</td>
         <td data-label="Calories">Not verified yet</td>
@@ -78,7 +78,7 @@ const photo = (name) => dealPhoto(name);
 
 <h3>Other offers</h3>
 <div class="menu-line deal-line">
-  <img class="line-thumb" src={photo(deals.key_tag.name)} alt={deals.key_tag.name} width="1920" height="1280" loading="lazy" decoding="async" />
+  <img class="line-thumb" src={photo(deals.key_tag.name)} alt={`${deals.key_tag.name} — illustrative image`} width="1920" height="1280" loading="lazy" decoding="async" />
   <div>
     <span class="name">{deals.key_tag.name}</span>
     <span class="cal">{deals.key_tag.offer}. Sold {deals.key_tag.sold}. {deals.key_tag.charity}.</span>
@@ -87,7 +87,7 @@ const photo = (name) => dealPhoto(name);
   <span class="price">{money(deals.key_tag.price)}</span>
 </div>
 <div class="menu-line deal-line">
-  <img class="line-thumb" src={photo('Holiday Box')} alt="Holiday Box" width="1920" height="1280" loading="lazy" decoding="async" />
+  <img class="line-thumb" src={photo('Holiday Box')} alt="Holiday Box — illustrative image" width="1920" height="1280" loading="lazy" decoding="async" />
   <div>
     <span class="name">Holiday Box</span>
     <span class="cal">{deals.holiday_box.contents}. {deals.holiday_box.note}</span>
