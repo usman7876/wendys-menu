@@ -1,8 +1,10 @@
 ---
-// Sources: only official sources were used, all checked on 22 Nov 2026:
+// Sources: only official sources were used, first checked on 22 Nov 2026
+// and re-checked weekly since (latest date from siteConfig.js):
 // wendys.com, order.wendys.com, locations.wendys.com and mcdonalds.com.
 // No third-party menu site was used. One line per menu item, then the
 // Stage 5 source pages (deals, comparison, hours) that are not single items.
+import { DATA_DATE_SHORT } from '../utils/siteConfig.js';
 const { items, stage5 } = Astro.props;
 const extraSources = [
   { label: 'Biggie Deals category', url: 'https://order.wendys.com/us/en/menu/129' },
@@ -21,7 +23,7 @@ const extraSources = [
   { label: 'McValue menu', url: stage5.comparison.mcvalue.source_url },
 ];
 ---
-<p>Only official sources were used, all checked on 22 Nov 2026:
+<p>Only official sources were used, first checked on 22 Nov 2026 and re-checked weekly since, most recently on {DATA_DATE_SHORT}:
 <a href="https://www.wendys.com/breakfast" target="_blank" rel="noopener">wendys.com</a>
 (breakfast hours FAQ, Meal Deals, offers),
 <a href="https://order.wendys.com/us/en/menu" target="_blank" rel="noopener">order.wendys.com</a>

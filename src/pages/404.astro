@@ -1,0 +1,33 @@
+---
+// Custom "page not found" page. Reuses the normal layout and styles so a
+// visitor who lands on a wrong address can still reach the menu. It is
+// marked noindex and is not listed in the sitemap.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import menuData from '../data/menu.json';
+import { HEADLINE_COUNT } from '../utils/siteConfig.js';
+
+const { items } = menuData;
+---
+<BaseLayout
+  title="Page Not Found | Wendy's Menu Prices USA"
+  description="That page does not exist on this independent Wendy's menu reference. Go to the full menu, a category page, or the homepage for verified prices."
+  itemCount={items.length}
+  path="/404/"
+  noindex
+>
+  <section class="board page-head" aria-labelledby="page-title">
+    <h1 id="page-title">Page Not Found</h1>
+    <p class="board-sub">That address does not exist here. The menu itself is still here — {HEADLINE_COUNT}, with verified prices and calories.</p>
+    <p class="basis">This is an independent fan site, not affiliated with, endorsed by, or operated by Wendy's or The Wendy's Company. It takes no orders.</p>
+    <p><a href="/">← Homepage</a> · <a href="/wendys-menu-prices/">Full menu with prices</a></p>
+  </section>
+
+  <RelatedLinks links={[
+    { href: '/wendys-menu-prices/', label: `Wendy's full menu — ${HEADLINE_COUNT} with prices` },
+    { href: '/wendys-burgers-menu/', label: "Wendy's burgers menu — prices and calories" },
+    { href: '/wendys-breakfast-menu/', label: "Wendy's breakfast menu — hours and prices" },
+    { href: '/wendys-kids-menu/', label: "Wendy's Kids' Menu — 5 meals with prices" },
+    { href: '/wendys-deals/', label: "Wendy's deals — Biggie Bags, Everyday Value and combos" },
+  ]} />
+</BaseLayout>

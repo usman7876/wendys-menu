@@ -4,12 +4,13 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import menuData from '../data/menu.json';
+import { HEADLINE_COUNT, DATA_DATE_SHORT, DATA_DATE_LONG } from '../utils/siteConfig.js';
 
 const { meta, items } = menuData;
 ---
 <BaseLayout
   title="How We Source Wendy's Prices | Method"
-  description="How this site checks Wendy's prices: one named restaurant, checked 22 Nov 2026 and re-checked 30 Nov, 7 Dec, 14 Dec and 21 Dec 2026 on order.wendys.com. No national price list exists; no third-party sites used."
+  description={`How this site checks Wendy's prices: one Columbus restaurant, first checked 22 Nov 2026, latest check ${DATA_DATE_SHORT}, on order.wendys.com only.`}
   itemCount={items.length}
   path="/how-we-source-prices"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'How we source prices' }]}
@@ -35,15 +36,15 @@ const { meta, items } = menuData;
       <li><strong>The McDonald's comparison is calories only.</strong> No McDonald's prices were found on mcdonalds.com for any item — the site sends visitors to its app for prices — so every McDonald's price says “Not verified yet — price only in the McDonald's app” and no price winner is named.</li>
       <li><strong>Corrections only come from an official page.</strong> If a visitor reports a wrong price, a figure is only changed when it can be checked on an official Wendy's page. Reports based on other menu websites are not used.</li>
     </ol>
-    <p><strong>Data date:</strong> 21 December 2026. <strong>Price basis:</strong> {meta.price_basis}.</p>
+    <p><strong>Data date:</strong> {DATA_DATE_LONG}. <strong>Price basis:</strong> {meta.price_basis}. <strong>Menu:</strong> {HEADLINE_COUNT}.</p>
     <p><strong>Photos:</strong> All photos on this site are original AI-generated images, not official Wendy's photos.</p>
   </section>
 
   <AdSlot />
   <RelatedLinks links={[
-    { href: '/wendys-menu-prices', label: "Wendy's full menu — all 158 items with prices" },
-    { href: '/contact', label: 'Contact — report a wrong price' },
-    { href: '/about', label: 'About this site' },
-    { href: '/wendys-hours', label: "Wendy's hours — restaurant, drive-thru and breakfast" },
+    { href: '/wendys-menu-prices/', label: `Wendy's full menu — ${HEADLINE_COUNT} with prices` },
+    { href: '/contact/', label: 'Contact — report a wrong price' },
+    { href: '/about/', label: 'About this site' },
+    { href: '/wendys-hours/', label: "Wendy's hours — restaurant, drive-thru and breakfast" },
   ]} />
 </BaseLayout>

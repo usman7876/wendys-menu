@@ -10,30 +10,31 @@ import AdSlot from './AdSlot.astro';
 import RelatedLinks from './RelatedLinks.astro';
 import TiltScript from './TiltScript.astro';
 import { categoryStats, formatPrice, itemPhoto, categorySlug } from '../utils/menuStats.js';
+import { DATA_DATE_SHORT, categoryOgImage, groupProducts } from '../utils/siteConfig.js';
 
 const { category, items, title, description, related } = Astro.props;
 const pagePath = `/${categorySlug(category)}`;
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices' }, { label: category }];
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices/' }, { label: category }];
 const stats = categoryStats(items);
 const s = stats[category];
-const statsParts = [`${s.count} items`];
+const statsParts = [`${groupProducts(items).length} products, ${s.count} size/flavour variants`];
 if (s.minPrice !== null) statsParts.push(`${formatPrice(s.minPrice)}–${formatPrice(s.maxPrice)}`);
 if (s.avgCalories !== null) statsParts.push(`avg ${s.avgCalories} cal`);
 const photoItem = items.find((i) => itemPhoto(i.name) !== null);
 const photo = photoItem ? itemPhoto(photoItem.name) : null;
 ---
-<BaseLayout title={title} description={description} itemCount={items.length} path={pagePath} crumbs={crumbs} itemList={items}>
+<BaseLayout title={title} description={description} itemCount={items.length} path={pagePath} crumbs={crumbs} itemList={items} ogImage={categoryOgImage(category)}>
   <Breadcrumbs crumbs={crumbs} />
   <section class="board page-head" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's {category} Menu Prices</h1>
-    <p class="board-sub">Wendy's {category.toLowerCase()} menu prices and calories — {statsParts.join(' · ')} — checked 21 Dec 2026 at one restaurant only: 799 S. High St, Columbus, OH.</p>
+    <p class="board-sub">Wendy's {category.toLowerCase()} menu prices and calories — {statsParts.join(' · ')} — checked {DATA_DATE_SHORT} at one restaurant only: 799 S. High St, Columbus, OH.</p>
     {photo && (
       <figure class="hero-photo tilt" tabindex="0">
         <img src={photo} alt={photoItem.name} width="1920" height="1280" loading="lazy" decoding="async" />
       </figure>
     )}
-    <p class="basis">Prices are for <strong>one restaurant only — 799 S. High St, Columbus, OH, 21 Dec 2026</strong>. Wendy's publishes no national price list, so your local restaurant may charge more or less. Anything not verified says “Not verified yet”.</p>
-    <p><a href="/wendys-menu-prices">← Back to the full menu</a></p>
+    <p class="basis">Prices are for <strong>one restaurant only — 799 S. High St, Columbus, OH, {DATA_DATE_SHORT}</strong>. Wendy's publishes no national price list, so your local restaurant may charge more or less. Anything not verified says “Not verified yet”.</p>
+    <p><a href="/wendys-menu-prices/">← Back to the full menu</a></p>
   </section>
 
   <div class="menu-grid">

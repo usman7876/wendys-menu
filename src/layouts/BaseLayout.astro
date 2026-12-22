@@ -4,7 +4,7 @@ import Analytics from '@vercel/analytics/astro';
 import TopNotice from '../components/TopNotice.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { itemSlug } from '../utils/menuStats.js';
+import { DATA_DATE_SHORT, productBaseName, productSlug } from '../utils/siteConfig.js';
 
 // The site URL lives in exactly ONE place: astro.config.mjs `site`.
 // Every absolute URL below (canonical, og:url, og:image, JSON-LD) is
@@ -12,7 +12,7 @@ import { itemSlug } from '../utils/menuStats.js';
 // domain later means changing that one line only.
 const {
   title = "Wendy's Menu with Prices 2026 (USA)",
-  description = "Independent Wendy's menu reference (USA). Prices from one restaurant only — 799 S. High St, Columbus, OH, checked 21 Dec 2026.",
+  description = `Independent Wendy's menu reference (USA). Prices from one restaurant only — 799 S. High St, Columbus, OH, checked ${DATA_DATE_SHORT}.`,
   itemCount,
   path = '/',
   crumbs = null,
@@ -20,12 +20,17 @@ const {
   itemList = null,
   isHome = false,
   article = null,
+  ogImage: ogImagePath = '/images/og-image.jpg',
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site;
-const canonical = new URL(path === '/' ? '/' : `${path}/`, site).href;
-const ogImage = new URL('/images/og-image.jpg', site).href;
-const abs = (href) => new URL(href === '/' ? '/' : `${href}/`, site).href;
+// One address format everywhere: trailing slash. Normalise here so a
+// caller passing "/about" or "/about/" both produce "/about/".
+const slash = (p) => (p === '/' ? '/' : `/${p.replace(/^\/+|\/+$/g, '')}/`);
+const canonical = new URL(slash(path), site).href;
+const ogImage = new URL(ogImagePath, site).href;
+const abs = (href) => new URL(slash(href), site).href;
 
 // Structured data (JSON-LD) — only facts that are visible on this page:
 // Organization + WebSite on the homepage; BreadcrumbList matching the
@@ -85,14 +90,25 @@ if (article) {
   });
 }
 if (itemList) {
+  // One entry per product (sizes/flavours grouped), linking to that
+  // product's own page. Only products actually shown on this page.
+  const seen = new Set();
+  const products = [];
+  for (const item of itemList) {
+    const slug = productSlug(item.name);
+    if (!seen.has(slug)) {
+      seen.add(slug);
+      products.push({ name: productBaseName(item.name), slug });
+    }
+  }
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: itemList.map((item, i) => ({
+    itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: item.name,
-      url: `${canonical}#item-${itemSlug(item.name)}`,
+      name: p.name,
+      url: new URL(`/item/${p.slug}/`, site).href,
     })),
   });
 }
@@ -104,7 +120,7 @@ if (itemList) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

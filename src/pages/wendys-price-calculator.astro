@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import menuData from '../data/menu.json';
+import { DATA_DATE_SHORT, PRICE_BASIS, HEADLINE_COUNT } from '../utils/siteConfig.js';
 import { itemsByCategory, formatPrice } from '../utils/menuStats.js';
 
 // Price calculator: every row comes from src/data/menu.json at build time.
@@ -23,17 +24,17 @@ const cats = Object.keys(byCategory);
 ---
 <BaseLayout
   title="Wendy's Price Calculator 2026 | Add Up Your Order"
-  description="Add up a Wendy's order before you go: pick items and quantities, get a pre-tax total from verified Columbus prices checked 22 Nov 2026."
+  description={`Add up a Wendy's order before you go: pick items and quantities, get a pre-tax total from verified Columbus prices checked ${DATA_DATE_SHORT}.`}
   itemCount={items.length}
   path="/wendys-price-calculator"
-  crumbs={[{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices' }, { label: 'Price calculator' }]}
+  crumbs={[{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices/' }, { label: 'Price calculator' }]}
 >
-  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices' }, { label: 'Price calculator' }]} />
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Menu', href: '/wendys-menu-prices/' }, { label: 'Price calculator' }]} />
   <section class="board page-head" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Price Calculator 2026</h1>
     <p class="board-sub">Pick items and quantities, get a total. All {calculable.length} items below have a verified price.</p>
-    <p class="basis">Prices are for <strong>one restaurant only — 799 S. High St, Columbus, OH, 22 Nov 2026</strong>, Carryout, from order.wendys.com. Wendy's publishes no national price list, so your local restaurant may charge more or less. This total is <strong>before tax</strong> and does not include tip, delivery fees, or deals and combos — see the <a href="/wendys-deals">Deals page</a> for Biggie Bags and combos, which are priced separately.</p>
-    <p class="basis">{notCalculable.length} items on the full menu have no verified price and are not in this calculator — they say “Not verified yet” on the <a href="/wendys-menu-prices">full menu</a>. They are never guessed here.</p>
+    <p class="basis">Prices are for <strong>{PRICE_BASIS}</strong>, Carryout, from order.wendys.com. Wendy's publishes no national price list, so your local restaurant may charge more or less. This total is <strong>before tax</strong> and does not include tip, delivery fees, or deals and combos — see the <a href="/wendys-deals/">Deals page</a> for Biggie Bags and combos, which are priced separately.</p>
+    <p class="basis">{notCalculable.length} items on the full menu have no verified price and are not in this calculator — they say “Not verified yet” on the <a href="/wendys-menu-prices/">full menu</a>. They are never guessed here.</p>
   </section>
 
   <section class="board calc-total" aria-labelledby="total-heading" aria-live="polite">
@@ -92,15 +93,15 @@ const cats = Object.keys(byCategory);
   <section class="board" aria-labelledby="how-total-heading">
     <h2 id="how-total-heading">How the total is worked out</h2>
     <p>Total price = the price of each item × how many you picked, added up. Total calories = the same, but only for items with one verified calorie figure. Nothing is typed in by hand — every price on this page comes from the same <code>menu.json</code> file as the full menu, so the calculator and the menu can never disagree.</p>
-    <p class="basis">Estimate only. Prices vary by location, and the restaurant's price on the day may differ from the 22 Nov 2026 check. Tax, tip and delivery are not included.</p>
+    <p class="basis">Estimate only. Prices vary by location, and the restaurant's price on the day may differ from the {DATA_DATE_SHORT} check. Tax, tip and delivery are not included.</p>
   </section>
 
   <AdSlot />
   <RelatedLinks links={[
-    { href: '/wendys-menu-prices', label: "Wendy's full menu — all items with prices" },
-    { href: '/wendys-deals', label: "Wendy's deals — Biggie Bags, Everyday Value and combos" },
-    { href: '/wendys-kids-menu', label: "Wendy's Kids Menu — Kids' Meals with prices" },
-    { href: '/how-we-source-prices', label: 'How we source prices' },
+    { href: '/wendys-menu-prices/', label: `Wendy's full menu — ${HEADLINE_COUNT} with prices` },
+    { href: '/wendys-deals/', label: "Wendy's deals — Biggie Bags, Everyday Value and combos" },
+    { href: '/wendys-kids-menu/', label: "Wendy's Kids Menu — Kids' Meals with prices" },
+    { href: '/how-we-source-prices/', label: 'How we source prices' },
   ]} />
 </BaseLayout>
 

@@ -1,0 +1,161 @@
+---
+// One page per product (78 products). Sizes and flavours are variants of
+// the product, grouped by the name before " — " in menu.json. Every price,
+// calorie and allergen figure below is copied from that one data file for
+// that exact variant — allergens are never borrowed across variants, and
+// anything not verified says "Not verified yet".
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import menuData from '../../data/menu.json';
+import {
+  formatPrice, caloriesLabel, calorieLow, calorieHigh, categorySlug, itemPhoto,
+} from '../../utils/menuStats.js';
+import {
+  PRODUCTS, DATA_DATE_SHORT, PRICE_BASIS, categoryOgImage,
+} from '../../utils/siteConfig.js';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { items } = menuData;
+const variants = product.variants;
+
+// Price summary from verified variant prices only.
+const prices = variants.map((v) => v.price).filter((p) => p !== null && p !== undefined);
+const priceSummary = prices.length === 0
+  ? null
+  : Math.min(...prices) === Math.max(...prices)
+    ? formatPrice(Math.min(...prices))
+    : `${formatPrice(Math.min(...prices))}–${formatPrice(Math.max(...prices))}`;
+
+// Calorie summary from verified variant calories only (ranges included).
+const calLows = variants.map(calorieLow).filter((c) => c !== null);
+const calHighs = variants.map(calorieHigh).filter((c) => c !== null);
+const calSummary = calLows.length === 0
+  ? null
+  : Math.min(...calLows) === Math.max(...calHighs)
+    ? `${Math.min(...calLows)} Cal`
+    : `${Math.min(...calLows)}–${Math.max(...calHighs)} Cal`;
+
+const categoryLabel = product.category === 'Kids' ? 'Kids Menu' : product.category;
+const categoryPath = `/${categorySlug(product.category)}/`;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: categoryLabel, href: categoryPath },
+  { label: product.name },
+];
+
+const photoVariant = variants.find((v) => itemPhoto(v.name) !== null);
+const photo = photoVariant ? itemPhoto(photoVariant.name) : null;
+
+// Related products: same category, rotated by this product's position so
+// every page links to a different set, never always the first items.
+const sameCategory = PRODUCTS.filter((p) => p.category === product.category);
+const myIndex = sameCategory.findIndex((p) => p.slug === product.slug);
+const relatedProducts = [1, 2, 3, 4]
+  .map((step) => sameCategory[(myIndex + step) % sameCategory.length])
+  .filter((p) => p && p.slug !== product.slug)
+  .filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i);
+
+const verifiedAllergenVariants = variants.filter((v) => v.allergens);
+const variantList = variants
+  .map((v) => `${v.name}: ${v.price !== null && v.price !== undefined ? formatPrice(v.price) : 'price not verified yet'}, ${caloriesLabel(v) || 'calories not verified yet'}`)
+  .join('; ');
+
+const faqs = [
+  {
+    q: `How much is ${product.name} at Wendy's?`,
+    a: priceSummary
+      ? `${product.name} costs ${priceSummary} at the Columbus restaurant checked on ${DATA_DATE_SHORT} (${PRICE_BASIS}). ${variants.length > 1 ? `By variant — ${variantList}. ` : ''}Prices vary by location, so another restaurant may charge more or less.`
+      : `${product.name} has no verified standalone price at the Columbus restaurant checked on ${DATA_DATE_SHORT}, so this page honestly says “Not verified yet” instead of guessing. ${variants.map((v) => v.note).filter(Boolean)[0] || 'Wendy\'s publishes no national price list, and prices vary by location.'}`,
+  },
+  {
+    q: `How many calories are in ${product.name}?`,
+    a: calSummary
+      ? `${product.name} has ${calSummary} depending on the variant, from Wendy's official online menu. ${variants.length > 1 ? `By variant — ${variantList}. ` : ''}How an item is customised can change its figures.`
+      : `The calories for ${product.name} are not verified yet from Wendy's official online menu, so no figure is guessed here. Check the official item page or ask at the restaurant.`,
+  },
+  {
+    q: `What allergens are in ${product.name}?`,
+    a: verifiedAllergenVariants.length > 0
+      ? `Verified so far: ${verifiedAllergenVariants.map((v) => `${v.name} — ${v.allergens.join(', ')} (checked ${v.allergens_checked})`).join('; ')}. ${verifiedAllergenVariants.length < variants.length ? 'The other variants have not been allergen-checked yet, so no allergen is printed for them. ' : ''}Wendy's warns cross contact is possible and no item can be guaranteed completely free of allergens.`
+      : `Allergens for ${product.name} have not been verified item by item yet, so this page says “Not verified yet” and prints no allergen list. Wendy's warns cross contact is possible and no item can be guaranteed completely free of allergens — check the official item page or ask at the restaurant.`,
+  },
+];
+
+const title = `Wendy's ${product.name} Price 2026`;
+const description = priceSummary
+  ? `${product.name} at Wendy's: ${priceSummary}${calSummary ? `, ${calSummary}` : ''}, checked ${DATA_DATE_SHORT} at one Columbus restaurant. Every size and flavour listed.`
+  : `${product.name} at Wendy's: price not verified yet at one Columbus restaurant, checked ${DATA_DATE_SHORT}${calSummary ? `, ${calSummary}` : ''}. No figure is guessed here.`;
+const sourceUrls = [...new Set(variants.map((v) => v.source_url).filter(Boolean))];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  itemCount={items.length}
+  path={`/item/${product.slug}/`}
+  crumbs={crumbs}
+  faqs={faqs}
+  ogImage={categoryOgImage(product.category)}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <section class="board page-head" aria-labelledby="page-title">
+    <h1 id="page-title">Wendy's {product.name} — Price &amp; Calories</h1>
+    <p class="board-sub">
+      {priceSummary ? <strong>{priceSummary}</strong> : <span class="not-verified">Price: Not verified yet</span>}
+      {calSummary && <> · <strong>{calSummary}</strong></>}
+      {' '}· {variants.length} {variants.length === 1 ? 'variant' : 'size/flavour variants'} · {categoryLabel}
+    </p>
+    {photo && (
+      <figure class="hero-photo tilt" tabindex="0">
+        <img src={photo} alt={photoVariant.name} width="1920" height="1280" loading="lazy" decoding="async" />
+      </figure>
+    )}
+    <p class="basis">Prices are for <strong>{PRICE_BASIS}</strong>, Carryout, from order.wendys.com. Wendy's publishes no national price list, so your local restaurant may charge more or less. Anything not verified says “Not verified yet”. This is an independent fan site, not affiliated with Wendy's.</p>
+    <p><a href={categoryPath}>← Back to the {categoryLabel} menu</a> · <a href="/wendys-menu-prices/">Full menu</a></p>
+  </section>
+
+  <section class="board" aria-labelledby="variants-heading">
+    <h2 id="variants-heading">{product.name} — every variant</h2>
+    <table>
+      <thead><tr><th>Variant</th><th>Price</th><th>Calories</th><th>Allergens</th></tr></thead>
+      <tbody>
+        {variants.map((v) => (
+          <tr>
+            <td data-label="Variant"><strong>{v.name}</strong>{v.note && <><br /><span class="card-note">{v.note}</span></>}</td>
+            <td data-label="Price">{v.price !== null && v.price !== undefined ? formatPrice(v.price) : 'Not verified yet'}</td>
+            <td data-label="Calories">{caloriesLabel(v) || 'Not verified yet'}</td>
+            <td data-label="Allergens">{v.allergens ? `${v.allergens.join(', ')} (checked ${v.allergens_checked})` : 'Not verified yet'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="basis">Source: Wendy's official online menu, checked {DATA_DATE_SHORT}.
+      {sourceUrls.map((url) => <> <a href={url} target="_blank" rel="noopener">Official item page ↗</a></>)}
+    </p>
+  </section>
+
+  <section class="board" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions people ask</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <AdSlot />
+  <RelatedLinks links={[
+    ...relatedProducts.map((p) => ({ href: `/item/${p.slug}/`, label: `Wendy's ${p.name} — price and calories` })),
+    { href: categoryPath, label: `Wendy's ${categoryLabel} menu — all prices` },
+    { href: '/wendys-menu-prices/', label: "Wendy's full menu — all products with prices" },
+  ]} />
+</BaseLayout>

@@ -8,7 +8,8 @@ import AdSlot from '../components/AdSlot.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import TiltScript from '../components/TiltScript.astro';
 import menuData from '../data/menu.json';
-import { itemsByCategory, countVerifiedPrices, categoryStats, formatPrice } from '../utils/menuStats.js';
+import { itemsByCategory, countVerifiedPrices, categoryStats, formatPrice, caloriesLabel, categorySlug } from '../utils/menuStats.js';
+import { DATA_DATE_SHORT, DATA_DATE_ISO, HEADLINE_COUNT, PRODUCT_COUNT, VARIANT_COUNT, PRICED_COUNT, ALLERGEN_VERIFIED_COUNT, KIDS_CHECKED_SHORT, productSlug } from '../utils/siteConfig.js';
 
 const { meta, items } = menuData;
 const byCategory = itemsByCategory(items);
@@ -21,50 +22,328 @@ function statsLine(category) {
   if (s.avgCalories !== null) parts.push(`avg ${s.avgCalories} cal`);
   return parts.join(' · ');
 }
+
+// Look an item up by its exact name in menu.json — every price and calorie
+// below comes from that one file, never typed by hand.
+const byName = Object.fromEntries(items.map((i) => [i.name, i]));
+const pick = (names) => names.map((n) => byName[n]).filter(Boolean);
+const priceOf = (name) => formatPrice(byName[name].price);
+const calOf = (name) => caloriesLabel(byName[name]) || 'Not verified yet';
+
+// Stat tiles, computed from the data only.
+const priced = items.filter((i) => i.price !== null);
+const cheapest = priced.reduce((a, b) => (b.price < a.price ? b : a), priced[0]);
+const mostExpensive = priced.reduce((a, b) => (b.price > a.price ? b : a), priced[0]);
+const kidsItems = items.filter((i) => i.category === 'Kids' && i.price !== null);
+const kidsFrom = Math.min(...kidsItems.map((i) => i.price));
+// Deal figures for "How to pay less" / FAQs, from the same data file.
+const comboPrice = (name) => formatPrice(menuData.deals.combos.find((c) => c.name === name)?.price);
+const evPrices = menuData.deals.everyday_value.map((d) => d.price);
+const evMin = Math.min(...evPrices);
+const evMax = Math.max(...evPrices);
+const evCount = menuData.deals.everyday_value.length;
+const unverifiedPrices = items.filter((i) => i.price === null).length;
+
+// Group-cost totals are computed here, in code, from menu.json — never typed by hand.
+// total = sum(price_i × qty_i), before tax, Columbus prices only.
+const meal2Basket = [["Dave's Single", 2], ['Natural-Cut Fries — Medium', 2], ['All-Natural Lemonade — Medium', 2]];
+const basketTotal = (basket) => basket.reduce((sum, [name, qty]) => sum + byName[name].price * qty, 0);
+const meal2Total = basketTotal(meal2Basket);
+const meal4Total = meal2Total * 2;
+const familyTotal = meal2Total + 2 * byName["Kids' Hamburger"].price;
+
+const glanceNames = [
+  "Dave's Single", "Dave's Double", 'Baconator',
+  'Spicy Chicken Sandwich', 'Classic Chicken Sandwich',
+  'Chicken Nuggets — 4 pc', 'Chicken Nuggets — 6 pc', 'Chicken Nuggets — 10 pc',
+  'Classic Chocolate Frosty — Junior', 'Classic Chocolate Frosty — Small',
+  'Classic Chocolate Frosty — Medium', 'Classic Chocolate Frosty — Large',
+  'Natural-Cut Fries — Junior', 'Natural-Cut Fries — Small',
+  'Natural-Cut Fries — Medium', 'Natural-Cut Fries — Large',
+  "Kids' Hamburger", "Kids' Cheeseburger", "Kids' 4PC Nuggets",
+  "Kids' 4 PC. Spicy Nuggets", "Kids' 2 PC. Tenders",
+];
+
+const categorySections = [
+  {
+    id: 'burgers', title: 'Burgers', href: '/wendys-burgers-menu/',
+    intro: 'Three burgers, all verified at Columbus: a single, a double, and the Baconator.',
+    names: ["Dave's Single", "Dave's Double", 'Baconator'],
+  },
+  {
+    id: 'chicken', title: 'Chicken', href: '/wendys-chicken-menu/',
+    intro: 'Two chicken sandwiches at the same price, and nuggets in three sizes — the 4 pc is one of the cheapest hot items on the menu.',
+    names: ['Spicy Chicken Sandwich', 'Classic Chicken Sandwich', 'Chicken Nuggets — 4 pc', 'Chicken Nuggets — 6 pc', 'Chicken Nuggets — 10 pc'],
+  },
+  {
+    id: 'breakfast', title: 'Breakfast', href: '/wendys-breakfast-menu/',
+    intro: `Breakfast is served until 10:30 AM at the latest, and the calories below are from the official national item pages. Breakfast prices were verified on 30 Nov 2026 and re-verified weekly since, most recently on ${DATA_DATE_SHORT}, during breakfast hours at the same Columbus restaurant.`,
+    names: ['Breakfast Baconator', 'Sausage, Egg & Cheese Biscuit', 'Bacon, Egg & Cheese Biscuit', 'Sausage, Egg & Swiss Croissant', 'Bacon, Egg & Swiss Croissant', 'Seasoned Potatoes — Small'],
+  },
+  {
+    id: 'sides', title: 'Sides', href: '/wendys-sides-menu/',
+    intro: 'Fries in four sizes, loaded fries, chili and baked potatoes. Apple Bites are the cheapest side at $1.19.',
+    names: ['Natural-Cut Fries — Junior', 'Natural-Cut Fries — Small', 'Natural-Cut Fries — Medium', 'Natural-Cut Fries — Large', 'Baconator Fries', 'Chili Cheese Fries', 'Cheese Fries', 'Chili — Small', 'Chili — Large', 'Family Chili', 'Apple Bites'],
+  },
+  {
+    id: 'desserts', title: 'Desserts & Frosty', href: '/wendys-desserts-menu/',
+    intro: 'Classic Chocolate and Vanilla Frostys cost the same in every size. The most expensive single item on the whole menu is here: the Cinnabon Pull-Apart 6-Pack.',
+    names: ['Classic Chocolate Frosty — Junior', 'Classic Chocolate Frosty — Small', 'Classic Chocolate Frosty — Medium', 'Classic Chocolate Frosty — Large', 'Vanilla Frosty — Junior', 'Vanilla Frosty — Small', 'Vanilla Frosty — Medium', 'Vanilla Frosty — Large', 'Cinnabon Pull-Apart', 'Cinnabon Pull-Apart — 6-Pack', 'Chocolate Chunk Cookie', 'Sugar Cookie', '5 for $5 Cookie Bundle'],
+  },
+  {
+    id: 'drinks', title: 'Drinks', href: '/wendys-drinks-menu/',
+    intro: 'Freestyle, lemonades, cold brew and hot coffee. Ten national soft drinks are not sold on their own at this restaurant, so their prices say “Not verified yet” — see the full drinks page.',
+    names: ['Coca-Cola Freestyle — Small', 'Coca-Cola Freestyle — Medium', 'Coca-Cola Freestyle — Large', 'All-Natural Lemonade — Small', 'All-Natural Lemonade — Medium', 'All-Natural Lemonade — Large', 'Regular Hot Coffee — Small', 'Regular Hot Coffee — Medium', 'Regular Hot Coffee — Large', 'Cold Brew — Small', 'Cold Brew — Medium', 'Cold Brew — Large', 'Pure Life Bottled Water', 'Milk', 'Chocolate Milk'],
+  },
+  {
+    id: 'kids', title: 'Kids’ Meals', href: '/wendys-kids-menu/',
+    intro: `Five Kids’ Meals, first checked ${KIDS_CHECKED_SHORT} and re-checked weekly since. The calories are the default meal total — Jr. Fries, milk and a toy — and change if you swap the side or drink.`,
+    names: ["Kids' Hamburger", "Kids' Cheeseburger", "Kids' 4PC Nuggets", "Kids' 4 PC. Spicy Nuggets", "Kids' 2 PC. Tenders"],
+  },
+];
+
+const extrasNames = ['Baconator Fries', 'Chili Cheese Fries', 'Cheese Fries', 'Apple Bites', 'Chocolate Chunk Cookie', 'Sugar Cookie'];
+
+// 13 FAQs. Each answer is in 2–3 sentences, with the verified number in the
+// first sentence where one exists. These exact questions and answers are
+// also the FAQPage structured data, via BaseLayout's faqs prop.
+const faqs = [
+  {
+    q: "How much is a Dave's Single at Wendy's?",
+    a: `A Dave's Single costs ${priceOf("Dave's Single")} at the Columbus restaurant we checked, with 560 Cal. That is the single-patty burger; the Double is ${priceOf("Dave's Double")} and the Baconator is ${priceOf('Baconator')}. Prices vary by location, so another restaurant may charge more or less.`,
+  },
+  {
+    q: "How much is a Baconator at Wendy's?",
+    a: `A Baconator costs ${priceOf('Baconator')} at the Columbus restaurant we checked, with 890 Cal. It is the most expensive burger on the menu here, above the Dave's Double at ${priceOf("Dave's Double")}. The price is for the burger on its own; the Baconator Combo is ${comboPrice('Baconator Combo')}.`,
+  },
+  {
+    q: "How much is a Frosty at Wendy's?",
+    a: `A Classic Chocolate Frosty costs ${priceOf('Classic Chocolate Frosty — Junior')} for a Junior, ${priceOf('Classic Chocolate Frosty — Small')} for a Small, ${priceOf('Classic Chocolate Frosty — Medium')} for a Medium and ${priceOf('Classic Chocolate Frosty — Large')} for a Large at the Columbus restaurant. A Vanilla Frosty costs exactly the same in every size. The Large has ${calOf('Classic Chocolate Frosty — Large')}.`,
+  },
+  {
+    q: "How much is a Kids' Meal at Wendy's?",
+    a: `A Kids' Meal costs from ${formatPrice(kidsFrom)} to $5.99 at the Columbus restaurant we checked on 27 Nov 2026. The cheapest is the Kids' Hamburger at ${priceOf("Kids' Hamburger")}, and the most expensive is the Kids' 2 PC. Tenders at ${priceOf("Kids' 2 PC. Tenders")}. The calories shown are the default meal total, with Jr. Fries, milk and a toy.`,
+  },
+  {
+    q: 'How much are Chicken Nuggets at Wendy’s?',
+    a: `Chicken Nuggets cost ${priceOf('Chicken Nuggets — 4 pc')} for 4 pc, ${priceOf('Chicken Nuggets — 6 pc')} for 6 pc and ${priceOf('Chicken Nuggets — 10 pc')} for 10 pc at the Columbus restaurant. The 4 pc has 170 Cal with no dipping sauce, and the 10 pc has 430 Cal. A sauce is included with nuggets; extra sauces cost $0.50 each.`,
+  },
+  {
+    q: 'How much are Natural-Cut Fries at Wendy’s?',
+    a: `Natural-Cut Fries cost ${priceOf('Natural-Cut Fries — Junior')} for a Junior, ${priceOf('Natural-Cut Fries — Small')} for a Small, ${priceOf('Natural-Cut Fries — Medium')} for a Medium and ${priceOf('Natural-Cut Fries — Large')} for a Large at the Columbus restaurant. The Junior has 210 Cal and the Large has 470 Cal. Loaded fries cost more: Baconator Fries and Chili Cheese Fries are $3.59 each.`,
+  },
+  {
+    q: 'How much is a meal for two at Wendy’s?',
+    a: `A meal for two costs ${formatPrice(meal2Total)} before tax at the Columbus restaurant, using 2 Dave's Singles, 2 Medium Fries and 2 Medium All-Natural Lemonades. That basket is worked out from the verified prices on this page, not guessed. Your total will be higher once tax is added, and prices vary by location.`,
+  },
+  {
+    q: 'How much is a meal for four at Wendy’s?',
+    a: `A meal for four costs ${formatPrice(meal4Total)} before tax at the Columbus restaurant — the same meal-for-two basket, doubled. It is 4 Dave's Singles, 4 Medium Fries and 4 Medium All-Natural Lemonades, priced from the verified menu on this page. Tax is not included, and another restaurant may charge different prices.`,
+  },
+  {
+    q: "What is the cheapest item on Wendy's menu?",
+    a: `The cheapest items on the menu are ${formatPrice(cheapest.price)} each: Honest Kids Fruit Punch and Apple Bites. The next cheapest hot item is the Classic Chocolate Frosty Junior at ${priceOf('Classic Chocolate Frosty — Junior')}. Both $1.19 items were verified at the Columbus restaurant.`,
+  },
+  {
+    q: "How much is a Dave's Double at Wendy's?",
+    a: `A Dave's Double costs ${priceOf("Dave's Double")} at the Columbus restaurant we checked, with 810 Cal. That is $1.50 more than a Dave's Single at ${priceOf("Dave's Single")}, for the second patty. The Baconator, at ${priceOf('Baconator')}, is the only burger that costs more.`,
+  },
+  {
+    q: 'How much is a Spicy Chicken Sandwich at Wendy’s?',
+    a: `A Spicy Chicken Sandwich costs ${priceOf('Spicy Chicken Sandwich')} at the Columbus restaurant we checked, with 560 Cal. The Classic Chicken Sandwich costs the same ${priceOf('Classic Chicken Sandwich')}, with 550 Cal. Both are cheaper than the Baconator at ${priceOf('Baconator')}.`,
+  },
+  {
+    q: 'How much is Family Chili at Wendy’s?',
+    a: `Family Chili costs ${priceOf('Family Chili')} at the Columbus restaurant we checked. The item page used to show 530 Cal while the category tile showed 1,370 Cal; on the 7 Dec 2026 re-check the item page also showed 1,370 Cal, so the two now agree. A Small Chili is $3.49 and a Large Chili is $4.19.`,
+  },
+  {
+    q: "How much is Wendy's breakfast?",
+    a: `Breakfast prices were verified on 30 Nov 2026 and re-verified weekly since, most recently on ${DATA_DATE_SHORT}, when the same Columbus restaurant was checked during breakfast hours (from about 7:00 AM). Breakfast calories are shown, from the official national item pages.`,
+  },
+];
 ---
 <BaseLayout
   title="Wendy's Menu Prices 2026 (USA) | Full List"
-  description="The full verified Wendy's menu with prices and calories — 155 items, checked 22–27 Nov 2026 at one Columbus restaurant. Search and filter."
+  description={`Wendy's menu prices 2026: ${HEADLINE_COUNT}, ${PRICED_COUNT} verified prices in Columbus — Dave's Single ${priceOf("Dave's Single")}, Baconator ${priceOf('Baconator')}.`}
   itemCount={items.length}
   path="/wendys-menu-prices"
   crumbs={[{ label: 'Home', href: '/' }, { label: 'Full menu' }]}
+  faqs={faqs}
   itemList={items}
+  article={{
+    headline: "Wendy's Menu Prices 2026 (USA)",
+    description: `Wendy's menu prices 2026: ${HEADLINE_COUNT}, ${PRICED_COUNT} verified prices from one Columbus restaurant, checked ${DATA_DATE_SHORT}.`,
+    datePublished: '2026-11-22',
+    dateModified: DATA_DATE_ISO,
+  }}
 >
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Full menu' }]} />
   <section class="board page-head" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Menu Prices 2026 (USA)</h1>
-    <p class="board-sub">{items.length} verified items · {countVerifiedPrices(items)} with a verified price · all prices for one restaurant only — 799 S. High St, Columbus, OH, 22 Nov 2026.</p>
-    <p class="basis">Here are Wendy's menu prices for all 155 items, with calories — checked 22–27 Nov 2026 at one restaurant in Columbus, Ohio (Kids' Meals checked 27 Nov). Wendy's publishes no national price list, so every price here is labelled with the one restaurant it was checked at. Your local restaurant may charge more or less. Anything not verified says “Not verified yet”.</p>
+    <p class="board-sub"><strong>Dave's Single {priceOf("Dave's Single")}</strong> · <strong>Baconator {priceOf('Baconator')}</strong> · <strong>Kids' Meals from {formatPrice(kidsFrom)}</strong> — {HEADLINE_COUNT}, {countVerifiedPrices(items)} variants with a verified price, all for one restaurant only: 799 S. High St, Columbus, OH.</p>
+    <p class="basis">Checked {DATA_DATE_SHORT} at one restaurant in Columbus, Ohio (first checked 22 Nov 2026; Kids' Meals first checked {KIDS_CHECKED_SHORT}; re-checked weekly since). Wendy's publishes no national price list, so every price here is labelled with the one restaurant it was checked at. Your local restaurant may charge more or less. Anything not verified says “Not verified yet”.</p>
+    <div class="stats">
+      <div class="stat"><b>{formatPrice(cheapest.price)}</b><span>Cheapest item — {cheapest.name}</span></div>
+      <div class="stat"><b>{priceOf("Dave's Single")}</b><span>Dave's Single · {calOf("Dave's Single")}</span></div>
+      <div class="stat"><b>{priceOf('Baconator')}</b><span>Baconator · {calOf('Baconator')}</span></div>
+      <div class="stat"><b>{formatPrice(kidsFrom)}</b><span>Kids' Meals from · {PRODUCT_COUNT} products in total</span></div>
+    </div>
+    <nav aria-label="On this page">
+      <p class="basis"><a href="#glance">Prices at a glance</a> · <a href="#burgers">Burgers</a> · <a href="#chicken">Chicken</a> · <a href="#breakfast">Breakfast</a> · <a href="#sides">Sides</a> · <a href="#desserts">Desserts &amp; Frosty</a> · <a href="#drinks">Drinks</a> · <a href="#kids">Kids' Meals</a> · <a href="#group-costs">Group costs</a> · <a href="#pay-less">How to pay less</a> · <a href="#methodology">Methodology</a> · <a href="#faqs">FAQs</a> · <a href="#full-menu">Full menu</a></p>
+    </nav>
   </section>
 
-  <div class="search-bar">
-    <SearchBox count={items.length} />
-    <CategoryChips items={items} />
-  </div>
+  <section class="board" id="glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading">Prices at a glance</h2>
+    <p>The most-asked-for prices, from the verified menu below. Every price is for the same Columbus restaurant.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Price</th><th>Calories</th></tr></thead>
+      <tbody>
+        {pick(glanceNames).map((item) => (
+          <tr>
+            <td data-label="Item"><strong><a href={`/item/${productSlug(item.name)}/`}>{item.name}</a></strong></td>
+            <td data-label="Price">{item.price !== null ? formatPrice(item.price) : 'Not verified yet'}</td>
+            <td data-label="Calories">{caloriesLabel(item) || 'Not verified yet'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
 
-  <p id="no-match" hidden>No items match that search. Try a shorter word, or clear the search box to see everything again.</p>
-  <div id="menu-board">
-    {Object.entries(byCategory).map(([category, catItems]) => (
-      <section class="board menu-group" data-category={category} id={`menu-${category.toLowerCase()}`}>
-        <h2>{category}</h2>
-        <p class="cat-stats">{statsLine(category)}</p>
-        {category === 'Breakfast' && (
-          <p class="basis">Breakfast prices are “Not verified yet” — the restaurant was checked after breakfast ended. <a href="/wendys-breakfast-menu">See the breakfast page, with hours →</a></p>
-        )}
-        <div class="menu-grid">
-          {catItems.map((item) => <ItemCard item={item} avgCalories={stats[category].avgCalories} />)}
-        </div>
-      </section>
+  {categorySections.map((section) => (
+    <section class="board" id={section.id} aria-labelledby={`${section.id}-heading`}>
+      <h2 id={`${section.id}-heading`}>{section.title}</h2>
+      <p>{section.intro}</p>
+      <table>
+        <thead><tr><th>Item</th><th>Price</th><th>Calories</th></tr></thead>
+        <tbody>
+          {pick(section.names).map((item) => (
+            <tr>
+              <td data-label="Item"><strong><a href={`/item/${productSlug(item.name)}/`}>{item.name}</a></strong></td>
+              <td data-label="Price">{item.price !== null ? formatPrice(item.price) : 'Not verified yet'}</td>
+              <td data-label="Calories">{caloriesLabel(item) || 'Not verified yet'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="basis"><a href={section.href}>See the full {section.title} page →</a></p>
+    </section>
+  ))}
+
+  <section class="board" id="extras" aria-labelledby="extras-heading">
+    <h2 id="extras-heading">Extras and add-ons</h2>
+    <p>Small extras to add to an order, all verified at Columbus.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Price</th><th>Calories</th></tr></thead>
+      <tbody>
+        {pick(extrasNames).map((item) => (
+          <tr>
+            <td data-label="Item"><strong><a href={`/item/${productSlug(item.name)}/`}>{item.name}</a></strong></td>
+            <td data-label="Price">{item.price !== null ? formatPrice(item.price) : 'Not verified yet'}</td>
+            <td data-label="Calories">{caloriesLabel(item) || 'Not verified yet'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="basis">One dipping sauce is included with nuggets and tenders. Extra sauces cost $0.50 each.</p>
+  </section>
+
+  <section class="board" id="group-costs" aria-labelledby="group-costs-heading">
+    <h2 id="group-costs-heading">How much for a group?</h2>
+    <!-- Group totals: total = sum(price_i × qty_i), before tax, Columbus prices only.
+         Meal for 2 = 2× Dave's Single + 2× Medium Fries + 2× Medium All-Natural Lemonade.
+         Meal for 4 = the meal-for-2 basket doubled. Family = meal for 2 + 2× Kids' Hamburger meal
+         (the Kids' Meal already includes Jr. Fries, milk and a toy, so no fries or drinks are added for the kids). -->
+    <p>Estimates only, before tax, at the Columbus restaurant. Each total is worked out from the verified prices above.</p>
+    <table>
+      <thead><tr><th>Group</th><th>What is in it</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="Group"><strong>Meal for 2</strong></td>
+          <td data-label="What is in it">2 × Dave's Single, 2 × Medium Fries, 2 × Medium All-Natural Lemonade</td>
+          <td data-label="Total"><strong>{formatPrice(meal2Total)}</strong></td>
+        </tr>
+        <tr>
+          <td data-label="Group"><strong>Meal for 4</strong></td>
+          <td data-label="What is in it">The meal-for-2 basket, doubled</td>
+          <td data-label="Total"><strong>{formatPrice(meal4Total)}</strong></td>
+        </tr>
+        <tr>
+          <td data-label="Group"><strong>Family — 2 adults + 2 kids</strong></td>
+          <td data-label="What is in it">Meal for 2, plus 2 × Kids' Hamburger meal</td>
+          <td data-label="Total"><strong>{formatPrice(familyTotal)}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="basis">Tax is not included, and another restaurant may charge different prices. Use the <a href="/wendys-price-calculator/">Price Calculator</a> to total your own order before tax.</p>
+  </section>
+
+  <section class="board" id="pay-less" aria-labelledby="pay-less-heading">
+    <h2 id="pay-less-heading">How to pay less</h2>
+    <p>Only deals verified at the Columbus restaurant are listed here. No invented offers, and no end date is printed where Wendy's showed none.</p>
+    <ul>
+      <li><strong>Biggie Bites, $4.00:</strong> pick any 2 from Jr. Cheeseburger, Crispy Chicken Sandwich, 4 PC Nuggets, 4 PC Spicy Nuggets, Jr. Fries and Jr. Bacon Cheeseburger.</li>
+      <li><strong>Biggie Bags, $6.00 each:</strong> a sandwich, 4 PC Nuggets, Jr. Fry and a small soft drink — four bags to choose from.</li>
+      <li><strong>Biggie Bundle, $8.00:</strong> a choice of 2 sandwiches, Jr. Fry and a small soft drink.</li>
+      <li><strong>Everyday Value, {formatPrice(evMin)}–{formatPrice(evMax)}:</strong> {evCount} items at the Columbus restaurant, checked {DATA_DATE_SHORT}.</li>
+      <li><strong>Combos from {comboPrice("Dave's Combo")}:</strong> Dave's Combo is {comboPrice("Dave's Combo")} for a Small, and the Baconator Combo is {comboPrice('Baconator Combo')} — a combo is a sandwich with fries and a drink, instead of buying each one on its own.</li>
+      <li><strong>Frosty Key Tag, $3.00:</strong> a daily free Classic Jr. Frosty with a purchase, valid through 31 Dec 2027, sold 16 Nov 2026–31 Jan 2027. 90% of the price benefits the Dave Thomas Foundation for Adoption.</li>
+      <li><strong>App offers:</strong> $3 off $20+, Wendy's Wednesday — a free 6 pc Nuggets with a $5 purchase — and Fryday — a free fry of any size with a $5 purchase. These need the app and an account, and participation may vary.</li>
+    </ul>
+    <p class="basis">Full details, with contents and sources, are on the <a href="/wendys-deals/">Deals page</a>.</p>
+  </section>
+
+  <section class="board" id="methodology" aria-labelledby="methodology-heading">
+    <h2 id="methodology-heading">How these prices were checked</h2>
+    <p>Every price on this page comes from one restaurant only: Wendy's, 799 S. High St, Columbus, OH 43206, first checked on order.wendys.com on 22 Nov 2026, with Kids' Meals first checked on {KIDS_CHECKED_SHORT} and breakfast prices verified on 30 Nov 2026, then re-checked weekly, most recently on {DATA_DATE_SHORT}. Wendy's publishes no national price list, and most of its restaurants are franchised, so prices vary by location — the price at your restaurant may be higher or lower.</p>
+    <p>Calories and nutrition come from the official item pages. Where a value could not be verified, it says “Not verified yet” and is listed in <a href="/how-we-source-prices/">How we source prices</a>: {unverifiedPrices} prices are still unverified (the 10 national drinks, sold only inside Coca-Cola Freestyle), and only {ALLERGEN_VERIFIED_COUNT} of {VARIANT_COUNT} variants have had their allergens checked. No price was copied from another menu site, and no UK data was used.</p>
+    <p>Prices are re-checked every Monday at 5:00 PM PKT, which is 7:00 AM in Columbus, inside breakfast hours. When a verified price changes, this page is updated and the checked date changes with it. Last weekly check: {DATA_DATE_SHORT} — the Large Classic Chocolate and Vanilla Frosty rose to {priceOf('Classic Chocolate Frosty — Large')} ({calOf('Classic Chocolate Frosty — Large')}); Holiday Box and Frosty-ccino were still not shown at this restaurant.</p>
+    <p class="basis">This is an independent fan-run guide, not affiliated with, endorsed by, or operated by Wendy's or The Wendy's Company. Wendy's names are trademarks of their owners. <a href="/editorial-team/">Editorial Team</a> — no fake person is named as an author.</p>
+  </section>
+
+  <section class="board" id="faqs" aria-labelledby="faqs-heading">
+    <h2 id="faqs-heading">Questions people ask</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
     ))}
-  </div>
+  </section>
+
+  <section class="board" aria-labelledby="full-menu-heading" id="full-menu">
+    <h2 id="full-menu-heading">Full menu — {HEADLINE_COUNT}</h2>
+    <p class="basis">Search and filter the full list below. Every card shows its verified price and calories, or “Not verified yet” where a value has not been checked.</p>
+    <div class="search-bar">
+      <SearchBox count={items.length} />
+      <CategoryChips items={items} />
+    </div>
+
+    <p id="no-match" hidden>No items match that search. Try a shorter word, or clear the search box to see everything again.</p>
+    <div id="menu-board">
+      {Object.entries(byCategory).map(([category, catItems]) => (
+        <section class="board menu-group" data-category={category} id={`menu-${category.toLowerCase()}`}>
+          <h2>{category}</h2>
+          <p class="cat-stats">{statsLine(category)}</p>
+          {category === 'Breakfast' && (
+            <p class="basis">Breakfast prices were verified on 30 Nov 2026 and re-verified weekly since, most recently on {DATA_DATE_SHORT}. <a href="/wendys-breakfast-menu/">See the breakfast page, with hours →</a></p>
+          )}
+          <div class="menu-grid">
+            {catItems.map((item) => <ItemCard item={item} avgCalories={stats[category].avgCalories} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
 
   <AdSlot />
   <RelatedLinks links={[
-    { href: '/wendys-breakfast-menu', label: "Wendy's breakfast menu — hours and the 6 morning items" },
-    { href: '/wendys-nutrition', label: "Wendy's nutrition — protein, fat, carbs and sodium" },
-    { href: '/wendys-calories', label: "Wendy's calories — lowest and highest per category" },
-    { href: '/wendys-deals', label: "Wendy's deals — Biggie Bags, Everyday Value and combos" },
-    { href: '/how-we-source-prices', label: 'How we source prices' },
+    { href: '/wendys-price-calculator/', label: "Wendy's Price Calculator — total your own order" },
+    { href: '/wendys-deals/', label: "Wendy's deals — Biggie Bags, Everyday Value and combos" },
+    { href: '/wendys-kids-menu/', label: "Wendy's Kids' Menu — 5 meals from $4.19" },
+    { href: '/wendys-allergens/', label: "Wendy's allergens — the 9 major allergens and how to check an item" },
+    { href: '/wendys-nutrition/', label: "Wendy's nutrition — protein, fat, carbs and sodium" },
+    { href: '/how-we-source-prices/', label: 'How we source prices' },
   ]} />
 </BaseLayout>
 

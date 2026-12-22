@@ -1,5 +1,13 @@
 # TODO-verify — Wendy's Menu with Prices (USA)
 
+## 22 Dec 2026 — weakness fixes built locally, ready to deploy (Usman authorised)
+- One source of truth: `src/utils/siteConfig.js` derives dates/counts from menu.json (data date 21 Dec 2026; 78 products, 158 size/flavour variants, 148 priced, allergens verified on 13 variants). Pages no longer type current dates/counts by hand; historical dates stay labelled.
+- 78 product pages added at `/item/<slug>/` (variant tables, per-variant allergens or "Not verified yet", FAQs, related products). Site is now 102 built pages, sitemap 101 URLs with lastmod = data date, custom 404 (noindex, not in sitemap).
+- Flagship rebuilt `wendys-menu-prices.astro` refreshed against 21 Dec data and INCLUDED in this deploy (gate cleared by Usman 22 Dec: "work on weaknesses to improve them properly"). Frosty Large $3.69/490, allergen count 13, group totals computed in code ($23.74 / $47.48 / $32.12).
+- Trailing slash everywhere + `vercel.json` 301s, security headers, image/font cache; per-category OG images in `public/images/og/`; long meta descriptions trimmed; "today" breakfast wording rewritten to dated wording (hour values unchanged).
+- NOT changed: any menu.json value; Thursday "Closed" hours (flag: Usman to re-check locations.wendys.com); `meta.breakfast_checked` still 2026-12-14 in data (pages say re-verified 21 Dec — next weekly check should stamp it); 10 national drinks still unverified; Frosty-ccino/Holiday Box still absent.
+- Full report: `IMPROVEMENTS-2026-12-22.md`. Local build + crawl passed (0 broken links); live verification is the deployer's step.
+
 Single source of truth: `src/data/menu.json` (158 items, checked 22 Nov–21 Dec 2026).
 Price basis: one restaurant only — Wendy's, 799 S. High St, Columbus, OH 43206, Carryout, order.wendys.com, 22 Nov 2026 (Kids' Meals 27 Nov 2026; breakfast prices + Breakfast Burritos 30 Nov 2026; full re-checks 7, 14 and 21 Dec 2026).
 Rule: a value not verified is `null` in `menu.json` and renders as "Not verified yet". Do not guess, do not copy a price from a third-party price site.

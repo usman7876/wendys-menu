@@ -1,5 +1,6 @@
 ---
 import { formatPriceRange, caloriesLabel, itemPhoto, itemSlug } from '../utils/menuStats.js';
+import { productSlug } from '../utils/siteConfig.js';
 // Menu item card: photo (only when it matches the dish exactly), name,
 // price (a range when low/high exist, the single price otherwise), calories,
 // one short source + date line, and an expandable "Nutrition and compare"
@@ -36,7 +37,7 @@ const nutrients = [
     </figure>
   )}
   <div class="card-body">
-    <p class="card-name">{item.name}</p>
+    <p class="card-name"><a href={`/item/${productSlug(item.name)}/`}>{item.name}</a></p>
     <p class="card-price">{price !== null ? price : <span class="not-verified">Not verified yet</span>}</p>
     <p class="card-cal">{calLabel !== null ? calLabel : 'Calories: Not verified yet'}</p>
     {item.allergens && <p class="card-cal">Allergens: {item.allergens.join(', ')} (checked {allergenDate})</p>}

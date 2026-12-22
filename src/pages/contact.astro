@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import menuData from '../data/menu.json';
+import { HEADLINE_COUNT, DATA_DATE_SHORT } from '../utils/siteConfig.js';
 
 const { items } = menuData;
 const itemNames = items.map((i) => i.name);
@@ -54,26 +55,26 @@ const itemNames = items.map((i) => i.name);
       <h3>Your report — copy it and keep it</h3>
       <pre class="report-output" id="report-output"></pre>
       <p><button class="btn btn-secondary" type="button" id="copy-report">Copy report</button> <span id="copy-status" role="status"></span></p>
-      <p class="basis">A figure is only changed when it can be checked on an official Wendy's page. Reports based on other menu websites are not used — see <a href="/how-we-source-prices">How we source prices</a>.</p>
+      <p class="basis">A figure is only changed when it can be checked on an official Wendy's page. Reports based on other menu websites are not used — see <a href="/how-we-source-prices/">How we source prices</a>.</p>
     </div>
   </section>
 
   <section class="board" aria-labelledby="other-heading">
     <h2 id="other-heading">Please do not send</h2>
     <p>Orders, complaints about a restaurant visit, or job applications. This is a fan reference site with no connection to any restaurant — for those, contact Wendy's directly through its official website, wendys.com.</p>
-    <p><strong>Response time:</strong> this is a small fan-run site, checked and updated by hand. Reports are read when the data is next re-checked against the official menu, and the data date at the top of the page always shows when that last happened (22 Nov 2026).</p>
+    <p><strong>Response time:</strong> this is a small fan-run site, checked and updated by hand. Reports are read when the data is next re-checked against the official menu, and the data date in the footer always shows when that last happened ({DATA_DATE_SHORT}).</p>
   </section>
 
   <AdSlot />
   <RelatedLinks links={[
-    { href: '/how-we-source-prices', label: 'How we source prices' },
-    { href: '/wendys-menu-prices', label: "Wendy's full menu — all 158 items with prices" },
-    { href: '/about', label: 'About this site' },
-    { href: '/editorial-team', label: 'Editorial team' },
+    { href: '/how-we-source-prices/', label: 'How we source prices' },
+    { href: '/wendys-menu-prices/', label: `Wendy's full menu — ${HEADLINE_COUNT} with prices` },
+    { href: '/about/', label: 'About this site' },
+    { href: '/editorial-team/', label: 'Editorial team' },
   ]} />
 </BaseLayout>
 
-<script>
+<script define:vars={{ dataDate: DATA_DATE_SHORT }}>
   // The form sends nothing anywhere: it builds a formatted report on the
   // page, with a copy button. There is no contact email yet, so the visitor
   // keeps the report until the site owner adds one.
@@ -95,7 +96,7 @@ const itemNames = items.map((i) => i.name);
       'Restaurant / official page: ' + restaurant + '\n' +
       'Price seen: ' + price + '\n' +
       'Date seen: ' + date + '\n' +
-      'Figure shown on this site: see /wendys-menu-prices (data checked 22 Nov 2026).\n' +
+      'Figure shown on this site: see /wendys-menu-prices/ (data checked ' + dataDate + ').\n' +
       'Note: corrections are only made from an official Wendy\'s page.';
     result.hidden = false;
     copyStatus.textContent = '';
