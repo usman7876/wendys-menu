@@ -674,3 +674,6 @@ footer.site-footer nav a:hover { color: var(--accent); text-decoration: underlin
   color: var(--ink);
 }
 .calc-input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; }
+.brand-logo { border-radius: 9px; flex: none; }
+.footer-brand { display: flex; align-items: center; gap: .6rem; }
