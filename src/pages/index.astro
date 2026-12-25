@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import AdSlot from '../components/AdSlot.astro';
 import TiltScript from '../components/TiltScript.astro';
 import menuData from '../data/menu.json';
-import { DATA_DATE_SHORT, HEADLINE_COUNT, PRODUCT_COUNT, VARIANT_COUNT } from '../utils/siteConfig.js';
+import { DATA_DATE_SHORT, HEADLINE_COUNT, PRODUCT_COUNT, VARIANT_COUNT, productSlug } from '../utils/siteConfig.js';
 import { itemsByCategory, countVerifiedPrices, countVerifiedCalories, categoryStats, formatPrice, itemPhoto, categorySlug, popularItems, dealPhoto } from '../utils/menuStats.js';
 import { buildFaqs } from '../utils/faqData.js';
 
@@ -32,6 +32,7 @@ const evMin = Math.min(...menuData.deals.everyday_value.map((d) => d.price));
 
 // Category card photo: the first dish in the category that has an
 // exactly-matching photo. Cards link to the category's own page.
+const heroItems = ["Dave's Single", 'Baconator', 'Classic Chocolate Frosty — Small', 'Chicken Nuggets — 4 pc'].map((n) => items.find((i) => i.name === n)).filter(Boolean);
 const catCards = Object.entries(byCategory).map(([category, catItems]) => {
   const withPhoto = catItems.find((i) => itemPhoto(i.name) !== null);
   return { category, slug: categorySlug(category), photo: withPhoto ? itemPhoto(withPhoto.name) : null, photoAlt: withPhoto ? `${withPhoto.name} — illustrative image` : '' };
@@ -48,11 +49,22 @@ const catCards = Object.entries(byCategory).map(([category, catItems]) => {
 >
   <section class="hero" aria-labelledby="page-title">
     <h1 id="page-title">Wendy's Menu with Prices 2026 (USA)</h1>
+    <p class="trust-badge">✓ Checked {DATA_DATE_SHORT} at 799 S. High St, Columbus, OH — re-checked every Monday · <a href="/how-we-source-prices/">How we source prices</a></p>
     <p class="lede">This is the Wendy's menu with prices and calories for {HEADLINE_COUNT} — every price checked 22 Nov–{DATA_DATE_SHORT} at one restaurant in Columbus, Ohio, on Wendy's official online menu.</p>
     <p class="basis"><strong>Quick answer:</strong> a Dave's Single costs {formatPrice(items.find((i) => i.name === "Dave's Single").price)} (560 Cal) and a Baconator {formatPrice(items.find((i) => i.name === 'Baconator').price)} (890 Cal) at the one Columbus restaurant checked on {DATA_DATE_SHORT}. Wendy's publishes no national price list, so prices vary by location.</p>
     <figure class="hero-photo tilt" tabindex="0">
       <img src="/images/hero.webp" alt="Illustrative image of a cheeseburger, fries and a chocolate Frosty" width="1920" height="1280" decoding="async" fetchpriority="high" />
     </figure>
+
+    <div class="hero-cards">
+      {heroItems.map((i) => (
+        <a class="hero-card" href={`/item/${productSlug(i.name)}/`}>
+          {itemPhoto(i.name) && <img src={itemPhoto(i.name)} alt={`${i.name} — illustrative image`} width="640" height="427" loading="lazy" decoding="async" />}
+          <span class="hero-card-name">{i.name}</span>
+          <span class="hero-card-price">{i.price !== null ? formatPrice(i.price) : 'Not verified yet'}{i.calories ? ` · ${i.calories} Cal` : ''}</span>
+        </a>
+      ))}
+    </div>
     <div class="stats">
       <div class="stat"><b>{PRODUCT_COUNT}</b><span>products, {VARIANT_COUNT} variants</span></div>
       <div class="stat"><b>{countVerifiedPrices(items)}</b><span>with a verified price</span></div>
@@ -71,6 +83,15 @@ const catCards = Object.entries(byCategory).map(([category, catItems]) => {
     </form>
     <p class="basis">Type a dish name and press Enter — the full menu opens already filtered.</p>
   </div>
+
+
+  <section class="deals-strip" aria-label="Deals at a glance">
+    <strong>Deals checked {DATA_DATE_SHORT}:</strong>
+    <span>Biggie Bags {bagPrice !== null ? formatPrice(bagPrice) : 'Not verified yet'}</span>
+    <span>Biggie Bundle {formatPrice(bundlePrice)}</span>
+    <span>Everyday Value from {formatPrice(evMin)}</span>
+    <a href="/wendys-deals/">All deals →</a>
+  </section>
 
   <section class="board" aria-labelledby="popular-heading">
     <h2 id="popular-heading">Popular prices</h2>
@@ -95,6 +116,20 @@ const catCards = Object.entries(byCategory).map(([category, catItems]) => {
         </a>
       ))}
     </div>
+  </section>
+
+
+  <section class="board" aria-labelledby="glance-heading">
+    <h2 id="glance-heading">Prices at a glance by category</h2>
+    <div class="table-wrap"><table class="glance-table">
+      <thead><tr><th>Category</th><th>Variants</th><th>Price range</th><th>Avg calories</th></tr></thead>
+      <tbody>
+        {Object.entries(byCategory).map(([category]) => { const s = stats[category]; return (
+          <tr><td><a href={`/${categorySlug(category)}/`}>{category}</a></td><td>{s.count}</td><td>{s.minPrice !== null ? `${formatPrice(s.minPrice)}–${formatPrice(s.maxPrice)}` : 'Not verified yet'}</td><td>{s.avgCalories !== null ? `${s.avgCalories} Cal` : 'Not verified yet'}</td></tr>
+        ); })}
+      </tbody>
+    </table></div>
+    <p class="basis">Ranges computed from the verified data list, one Columbus restaurant, {DATA_DATE_SHORT}. Prices vary by location.</p>
   </section>
 
   <section class="board" id="deals" aria-labelledby="deals-heading">
