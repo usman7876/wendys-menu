@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GuideTable from '../components/GuideTable.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import menuData from '../data/menu.json';
+import { DATA_DATE_SHORT } from '../utils/siteConfig.js';
+const { items } = menuData;
+const rows = items.filter(i=>i.price!==null && i.price<=2.99).sort((a,b)=>a.price-b.price).slice(0,40);
+---
+<BaseLayout title="Wendy's Value Menu & Everyday Value Prices 2026" description="Wendy's value menu prices: Everyday Value items and Biggie deals from verified data, checked 21 Dec 2026 in Columbus, Ohio." path="/wendys-value-menu" crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]}>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]} />
+  <section class="board page-head">
+    <h1>Wendy's Value Menu & Everyday Value Prices 2026</h1>
+    <p class="trust-badge">✓ Checked {DATA_DATE_SHORT} at 799 S. High St, Columbus, OH — re-checked every Monday</p>
+    <p class="board-sub">The lowest-priced end of the menu — every variant at $2.99 or less, plus Biggie Bags at $6.00 on the deals page. Checked {DATA_DATE_SHORT} at one Columbus restaurant; prices vary by location.</p>
+    <GuideTable rows={rows}  />
+    <p class="basis">Independent fan guide, not affiliated with Wendy's. Prices are for one restaurant only and vary by location. Anything not verified says “Not verified yet”.</p>
+    <RelatedLinks links={[{ href: '/wendys-menu-prices/', label: "Wendy's menu prices 2026 — full menu" }, { href: '/wendys-deals/', label: "Wendy's deals" }, { href: '/wendys-nutrition/', label: "Wendy's nutrition" }]} />
+  </section>
+</BaseLayout>

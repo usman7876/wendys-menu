@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GuideTable from '../components/GuideTable.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import menuData from '../data/menu.json';
+import { DATA_DATE_SHORT } from '../utils/siteConfig.js';
+const { items } = menuData;
+const rows = items.filter(i=>/coffee|cold brew/i.test(i.name)).sort((a,b)=>(a.price??99)-(b.price??99));
+---
+<BaseLayout title="Wendy's Coffee Menu Prices 2026" description="Wendy's coffee menu prices: hot coffee and cold brew sizes with verified prices and calories, checked 21 Dec 2026 in Columbus, Ohio." path="/wendys-coffee-menu" crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]}>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]} />
+  <section class="board page-head">
+    <h1>Wendy's Coffee Menu Prices 2026</h1>
+    <p class="trust-badge">✓ Checked {DATA_DATE_SHORT} at 799 S. High St, Columbus, OH — re-checked every Monday</p>
+    <p class="board-sub">Hot coffee and every cold brew variant, checked {DATA_DATE_SHORT} at one Columbus restaurant. Prices vary by location.</p>
+    <GuideTable rows={rows}  />
+    <p class="basis">Independent fan guide, not affiliated with Wendy's. Prices are for one restaurant only and vary by location. Anything not verified says “Not verified yet”.</p>
+    <RelatedLinks links={[{ href: '/wendys-menu-prices/', label: "Wendy's menu prices 2026 — full menu" }, { href: '/wendys-deals/', label: "Wendy's deals" }, { href: '/wendys-nutrition/', label: "Wendy's nutrition" }]} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GuideTable from '../components/GuideTable.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import menuData from '../data/menu.json';
+import { DATA_DATE_SHORT } from '../utils/siteConfig.js';
+const { items } = menuData;
+const rows = items.filter(i=>i.protein_g).sort((a,b)=>b.protein_g-a.protein_g).slice(0,30).map(i=>({...i,extra:i.protein_g+' g protein'}));
+---
+<BaseLayout title="Highest Protein Wendy's Items 2026" description="Highest-protein Wendy's items ranked from verified nutrition data, with prices and calories, checked 21 Dec 2026 in Columbus, Ohio." path="/wendys-highest-protein" crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]}>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]} />
+  <section class="board page-head">
+    <h1>Highest Protein Wendy's Items 2026</h1>
+    <p class="trust-badge">✓ Checked {DATA_DATE_SHORT} at 799 S. High St, Columbus, OH — re-checked every Monday</p>
+    <p class="board-sub">Ranked by protein from Wendy's official nutrition figures. Coverage is labelled honestly: protein is verified on 33 of 158 variants so far, so this ranks only those — checked {DATA_DATE_SHORT}.</p>
+    <GuideTable rows={rows} extraLabel="Protein" />
+    <p class="basis">Independent fan guide, not affiliated with Wendy's. Prices are for one restaurant only and vary by location. Anything not verified says “Not verified yet”.</p>
+    <RelatedLinks links={[{ href: '/wendys-menu-prices/', label: "Wendy's menu prices 2026 — full menu" }, { href: '/wendys-deals/', label: "Wendy's deals" }, { href: '/wendys-nutrition/', label: "Wendy's nutrition" }]} />
+  </section>
+</BaseLayout>

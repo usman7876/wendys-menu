@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GuideTable from '../components/GuideTable.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import menuData from '../data/menu.json';
+import { DATA_DATE_SHORT } from '../utils/siteConfig.js';
+const { items } = menuData;
+const rows = items.filter(i=>i.price!==null && i.price<5).sort((a,b)=>a.price-b.price).slice(0,40);
+---
+<BaseLayout title="Wendy's Cheapest Menu Items Under $5 (2026)" description="The cheapest Wendy's menu items under $5, ranked by verified price — checked 21 Dec 2026 at one Columbus, Ohio restaurant. Prices vary by location." path="/wendys-cheapest-menu-items" crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]}>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Guide' }]} />
+  <section class="board page-head">
+    <h1>Wendy's Cheapest Menu Items Under $5 (2026)</h1>
+    <p class="trust-badge">✓ Checked {DATA_DATE_SHORT} at 799 S. High St, Columbus, OH — re-checked every Monday</p>
+    <p class="board-sub">Cheapest first: every variant under $5 at the Columbus restaurant checked {DATA_DATE_SHORT}, ranked by price. Wendy's publishes no national price list, so your restaurant may charge more or less.</p>
+    <GuideTable rows={rows}  />
+    <p class="basis">Independent fan guide, not affiliated with Wendy's. Prices are for one restaurant only and vary by location. Anything not verified says “Not verified yet”.</p>
+    <RelatedLinks links={[{ href: '/wendys-menu-prices/', label: "Wendy's menu prices 2026 — full menu" }, { href: '/wendys-deals/', label: "Wendy's deals" }, { href: '/wendys-nutrition/', label: "Wendy's nutrition" }]} />
+  </section>
+</BaseLayout>

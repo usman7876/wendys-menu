@@ -1,0 +1,19 @@
+---
+// Computed guide table: rows come from verified menu.json data only.
+import { formatPrice } from '../utils/menuStats.js';
+import { productSlug } from '../utils/siteConfig.js';
+const { rows, extraLabel = null } = Astro.props;
+---
+<div class="table-wrap"><table class="glance-table">
+  <thead><tr><th>Item</th><th>Price</th><th>Calories</th>{extraLabel && <th>{extraLabel}</th>}</tr></thead>
+  <tbody>
+    {rows.map((i) => (
+      <tr>
+        <td><a href={`/item/${productSlug(i.name)}/`}>{i.name}</a></td>
+        <td>{i.price !== null && i.price !== undefined ? formatPrice(i.price) : 'Not verified yet'}</td>
+        <td>{i.calories ? `${i.calories} Cal` : 'Not verified yet'}</td>
+        {extraLabel && <td>{i.extra ?? 'Not verified yet'}</td>}
+      </tr>
+    ))}
+  </tbody>
+</table></div>
