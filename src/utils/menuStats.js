@@ -158,6 +158,14 @@ export function formatPriceRange(item) {
 // baked-potato photo). An item with no match gets null — the card is shown
 // with no photo, never a placeholder and never another dish's photo.
 const PHOTOS = [
+  { test: (n) => n.startsWith('Nuggs Party Pack'), src: '/images/nuggs-party-pack.webp' },
+  { test: (n) => n.startsWith('Breakfast Burrito, Bacon'), src: '/images/breakfast-burrito-bacon.webp' },
+  { test: (n) => n.startsWith('Breakfast Burrito, Sausage'), src: '/images/breakfast-burrito-sausage.webp' },
+  { test: (n) => n.startsWith("Kids' 4 PC. Spicy Nuggets"), src: '/images/kids-4pc-spicy-nuggets.webp' },
+  { test: (n) => n.startsWith("Kids' 4PC Nuggets"), src: '/images/kids-4pc-nuggets.webp' },
+  { test: (n) => n.startsWith("Kids' Hamburger"), src: '/images/kids-hamburger.webp' },
+  { test: (n) => n.startsWith("Kids' Cheeseburger"), src: '/images/kids-cheeseburger.webp' },
+  { test: (n) => n.startsWith("Kids' 2 PC. Tenders"), src: '/images/kids-2pc-tenders.webp' },
   { test: (n) => n.includes('Baked Potato'), src: '/images/baked-potato.webp' },
   { test: (n) => n.startsWith('Baconator Fries'), src: '/images/baconator-fries.webp' },
   { test: (n) => n.startsWith('Chili Cheese Fries'), src: '/images/chili-cheese-fries.webp' },
